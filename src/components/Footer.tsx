@@ -63,12 +63,23 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <span className="font-mono text-[10px] tracking-[0.22em] text-[#a1a9b8] uppercase">
               Direct Contact
             </span>
-            <a
-              href={`mailto:${PERSONAL_INFO.email}`}
-              className="font-mono text-sm font-semibold text-white underline decoration-[#F58220]/60 underline-offset-4 transition-colors hover:text-[#F58220]"
-            >
-              {PERSONAL_INFO.email}
-            </a>
+            {PERSONAL_INFO.email ? (
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
+                className="font-mono text-sm font-semibold text-white underline decoration-[#F58220]/60 underline-offset-4 transition-colors hover:text-[#F58220]"
+              >
+                {PERSONAL_INFO.email}
+              </a>
+            ) : (
+              <a
+                href={PERSONAL_INFO.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono text-sm font-semibold text-white underline decoration-[#F58220]/60 underline-offset-4 transition-colors hover:text-[#F58220]"
+              >
+                Message on LinkedIn
+              </a>
+            )}
           </div>
 
           <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
@@ -103,13 +114,15 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             >
               <Github className="h-4 w-4" />
             </a>
-            <a
-              href={`mailto:${PERSONAL_INFO.email}`}
-              aria-label="Email"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#a1a9b8] transition-all hover:border-[#F58220] hover:text-white"
-            >
-              <Mail className="h-4 w-4" />
-            </a>
+            {PERSONAL_INFO.email && (
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
+                aria-label="Email"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#a1a9b8] transition-all hover:border-[#F58220] hover:text-white"
+              >
+                <Mail className="h-4 w-4" />
+              </a>
+            )}
           </div>
         </div>
 

@@ -184,9 +184,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
                 >
                   Download Resume
                 </a>
-                <p className="text-center font-mono text-xs text-[#a1a9b8]">
-                  {PERSONAL_INFO.email}
-                </p>
+                {PERSONAL_INFO.email && (
+                  <p className="text-center font-mono text-xs text-[#a1a9b8]">
+                    {PERSONAL_INFO.email}
+                  </p>
+                )}
               </div>
             </motion.nav>
           </motion.div>

@@ -33,6 +33,11 @@ export const Contact: React.FC = () => {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    if (!PERSONAL_INFO.email) {
+      window.open(PERSONAL_INFO.linkedin, '_blank', 'noopener,noreferrer')
+      setDraftOpened(true)
+      return
+    }
     const cleanSubject = subject.trim() || `Portfolio Inquiry from ${name.trim()}`
     const bodyLines = [
       `Hi Rahul,`,
@@ -95,31 +100,33 @@ export const Contact: React.FC = () => {
               </p>
 
               <div className="mt-6 space-y-4">
-                <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#101827]/70 p-4">
-                  <a
-                    href={`mailto:${PERSONAL_INFO.email}`}
-                    className="flex min-w-0 items-center gap-3.5 text-sm text-white transition-colors hover:text-[#ffae66]"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F58220]/15 text-[#F58220]">
-                      <Mail className="h-4 w-4" />
-                    </span>
-                    <span className="truncate font-mono text-xs sm:text-sm">
-                      {PERSONAL_INFO.email}
-                    </span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    aria-label="Copy email address"
-                    className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 text-[#AAB6C8] transition-colors hover:border-[#F58220]/50 hover:text-white"
-                  >
-                    {copiedEmail ? (
-                      <Check className="h-4 w-4 text-emerald-400" />
-                    ) : (
-                      <Copy className="h-4 w-4" />
-                    )}
-                  </button>
-                </div>
+                {PERSONAL_INFO.email && (
+                  <div className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-[#101827]/70 p-4">
+                    <a
+                      href={`mailto:${PERSONAL_INFO.email}`}
+                      className="flex min-w-0 items-center gap-3.5 text-sm text-white transition-colors hover:text-[#ffae66]"
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F58220]/15 text-[#F58220]">
+                        <Mail className="h-4 w-4" />
+                      </span>
+                      <span className="truncate font-mono text-xs sm:text-sm">
+                        {PERSONAL_INFO.email}
+                      </span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      aria-label="Copy email address"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 text-[#AAB6C8] transition-colors hover:border-[#F58220]/50 hover:text-white"
+                    >
+                      {copiedEmail ? (
+                        <Check className="h-4 w-4 text-emerald-400" />
+                      ) : (
+                        <Copy className="h-4 w-4" />
+                      )}
+                    </button>
+                  </div>
+                )}
 
                 <a
                   href={PERSONAL_INFO.phoneHref}
@@ -256,11 +263,13 @@ export const Contact: React.FC = () => {
                   className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#F58220] px-7 py-3.5 text-sm font-bold text-[#101827] shadow-[0_12px_34px_-10px_rgba(245,130,32,0.55)] transition-all hover:-translate-y-0.5 hover:bg-[#ff963c]"
                 >
                   <Send className="h-4 w-4" />
-                  <span>Compose Email</span>
+                  <span>{PERSONAL_INFO.email ? 'Compose Email' : 'Connect on LinkedIn'}</span>
                 </button>
 
                 <p className="text-xs leading-relaxed text-[#AAB6C8]">
-                  Opens a pre-filled draft in your email app (no server storage).
+                  {PERSONAL_INFO.email
+                    ? 'Opens a pre-filled draft in your email app (no server storage).'
+                    : 'Direct email hidden — opens LinkedIn so you can message Rahul directly.'}
                 </p>
               </div>
 
@@ -269,10 +278,19 @@ export const Contact: React.FC = () => {
                   role="status"
                   className="mt-5 rounded-2xl border border-[#F58220]/35 bg-[#F58220]/10 px-4 py-3 text-xs leading-relaxed text-[#ffd7b3]"
                 >
-                  Your email client should open with a pre-filled draft to{' '}
-                  <strong className="text-white">{PERSONAL_INFO.email}</strong>. If it
-                  didn&apos;t launch automatically, click the email link or copy button
-                  on the left to send directly.
+                  {PERSONAL_INFO.email ? (
+                    <>
+                      Your email client should open with a pre-filled draft to{' '}
+                      <strong className="text-white">{PERSONAL_INFO.email}</strong>.
+                      If it didn&apos;t launch automatically, use the copy button on
+                      the left to send directly.
+                    </>
+                  ) : (
+                    <>
+                      Opened LinkedIn in a new tab so you can reach Rahul directly
+                      without exposing a personal email publicly.
+                    </>
+                  )}
                 </div>
               )}
             </form>

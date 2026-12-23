@@ -12,7 +12,7 @@ export const PERSONAL_INFO = {
   ],
   heroDescription:
     'Building digital experiences, transforming data into insights, and exploring intelligent technology solutions.',
-  email: 'rahul2468ji@gmail.com',
+  email: '',
   phone: '+91-6305181607',
   phoneHref: 'tel:+916305181607',
   linkedin: 'https://www.linkedin.com/in/rahulkumarsinghsharma/',
