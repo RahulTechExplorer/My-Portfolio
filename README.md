@@ -20,6 +20,9 @@
   <a href="https://www.linkedin.com/in/rahulkumarsinghsharma/">
     <img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
+  <a href="mailto:rahul2468ji@gmail.com">
+    <img src="https://img.shields.io/badge/Email-rahul2468ji%40gmail.com-F58220?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
 </p>
 
 <!-- Repository & Stack Status Pills -->
@@ -233,6 +236,9 @@ Output directory is `dist/`:
 ### 📬 Let's Connect
 
 <p>
+  <a href="mailto:rahul2468ji@gmail.com">
+    <img src="https://img.shields.io/badge/Email-rahul2468ji%40gmail.com-F58220?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
+  </a>
   <a href="https://www.linkedin.com/in/rahulkumarsinghsharma/">
     <img src="https://img.shields.io/badge/LinkedIn-rahulkumarsinghsharma-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
   </a>
