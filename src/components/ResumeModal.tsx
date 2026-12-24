@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ExternalLink, FileText, X } from 'lucide-react'
+import { FileText, X } from 'lucide-react'
 import { EASE_PREMIUM } from '../animations/motionVariants'
 import { PERSONAL_INFO } from '../data/personal'
 
@@ -81,29 +81,16 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 </div>
               </div>
 
-              {/* Actions: Open in tab & Close */}
-              <div className="flex items-center gap-2">
-                <a
-                  href={PERSONAL_INFO.resumePath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Open resume in new tab"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/4 px-3 py-2 text-xs font-medium text-white/90 transition-colors hover:border-accent/50 hover:text-white sm:px-3.5"
-                >
-                  <ExternalLink className="h-3.5 w-3.5 text-accent" />
-                  <span className="hidden sm:inline">Open Tab</span>
-                </a>
-
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close resume viewer"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/6 px-3.5 py-2 text-xs font-semibold text-white transition-all hover:border-accent hover:bg-accent hover:text-bg-primary"
-                >
-                  <X className="h-4 w-4" />
-                  <span>Close</span>
-                </button>
-              </div>
+              {/* Close Action */}
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close resume viewer"
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/6 px-3.5 py-2 text-xs font-semibold text-white transition-all hover:border-accent hover:bg-accent hover:text-bg-primary"
+              >
+                <X className="h-4 w-4" />
+                <span>Close</span>
+              </button>
             </div>
 
             {/* Embedded Actual PDF Viewer */}
@@ -113,19 +100,6 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 title={`${PERSONAL_INFO.fullName} Resume PDF`}
                 className="h-full w-full border-0 bg-white"
               />
-
-              {/* Subtle mobile helper strip at bottom for browsers restricting inline PDF frames */}
-              <div className="pointer-events-auto flex items-center justify-between gap-3 border-t border-white/10 bg-bg-primary/95 px-4 py-2.5 text-[11px] text-text-secondary sm:hidden">
-                <span>If preview looks blank on mobile:</span>
-                <a
-                  href={PERSONAL_INFO.resumePath}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-accent underline underline-offset-2"
-                >
-                  Open PDF →
-                </a>
-              </div>
             </div>
           </motion.div>
         </motion.div>
