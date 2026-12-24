@@ -65,13 +65,13 @@ export const Experience: React.FC = () => {
           {/* Base rail */}
           <div
             aria-hidden="true"
-            className="absolute top-2 bottom-2 left-4 w-[2px] bg-white/10 sm:left-5 md:left-1/2 md:-translate-x-1/2"
+            className="absolute top-2 bottom-2 left-4 w-0.5 bg-white/10 sm:left-5 md:left-1/2 md:-translate-x-1/2"
           />
           {/* Scroll-animated orange rail */}
           <div
             ref={lineProgressRef}
             aria-hidden="true"
-            className="absolute top-2 bottom-2 left-4 w-[2px] origin-top bg-gradient-to-b from-[#F58220] via-[#ffae66] to-[#F58220] shadow-[0_0_12px_rgba(245,130,32,0.5)] sm:left-5 md:left-1/2 md:-translate-x-1/2"
+            className="absolute top-2 bottom-2 left-4 w-0.5 origin-top bg-linear-to-b from-[#F58220] via-[#ffae66] to-[#F58220] shadow-[0_0_12px_rgba(245,130,32,0.5)] sm:left-5 md:left-1/2 md:-translate-x-1/2"
           />
 
           <div className="space-y-12">

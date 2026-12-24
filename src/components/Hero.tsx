@@ -12,7 +12,7 @@ const CHAPTER_SEEK_PROGRESS = [0.02, 0.27, 0.49, 0.74] as const
 
 /**
  * Fully responsive pinned 360° scroll-scrub video hero:
- * - Mobile / Tablet / Desktop / Ultrawide safe framing using svh + aspect-[4/3]
+ * - Mobile / Tablet / Desktop / Ultrawide safe framing using svh + aspect-4/3
  * - Full head, hair & forehead always visible below the navbar on every viewport
  * - Shows active skill-set label & pills on mobile/tablet as well as desktop
  * - GSAP ScrollTrigger smoothly scrubs video.currentTime with rAF damping
@@ -150,7 +150,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     <section
       id="home"
       ref={wrapperRef}
-      className="relative flex h-[100svh] min-h-[560px] w-full flex-col justify-between overflow-hidden bg-[#050608]"
+      className="relative flex h-[100svh] min-h-140 w-full flex-col justify-between overflow-hidden bg-[#050608]"
     >
       {/* Subtle overhead ambient glow kept high behind head */}
       <div
@@ -168,7 +168,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center overflow-hidden pt-16 pb-28 sm:pt-18 sm:pb-24 lg:items-end lg:pb-0"
       >
         <div
-          className="relative flex aspect-[4/3] w-full max-w-[540px] items-end justify-center overflow-hidden sm:max-w-[680px] lg:h-[calc(100svh-64px)] lg:max-h-[900px] lg:w-auto lg:max-w-full"
+          className="relative flex aspect-4/3 w-full max-w-135 items-end justify-center overflow-hidden sm:max-w-170 lg:h-[calc(100svh-64px)] lg:max-h-225 lg:w-auto lg:max-w-full"
           style={{
             WebkitMaskImage:
               'linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%)',
@@ -198,10 +198,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         </div>
 
         {/* Clean dark bottom vignette blending blazer seamlessly into #050608 */}
-        <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-20 h-32 bg-gradient-to-t from-[#050608] via-[#050608]/80 to-transparent lg:h-28" />
+        <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-20 h-32 bg-linear-to-t from-[#050608] via-[#050608]/80 to-transparent lg:h-28" />
         {/* Soft left & right vignettes */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[14%] bg-gradient-to-r from-[#050608] to-transparent lg:w-[30%] lg:via-[#050608]/70" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-[14%] bg-gradient-to-l from-[#050608] to-transparent lg:w-[30%] lg:via-[#050608]/70" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[14%] bg-linear-to-r from-[#050608] to-transparent lg:w-[30%] lg:via-[#050608]/70" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-[14%] bg-linear-to-l from-[#050608] to-transparent lg:w-[30%] lg:via-[#050608]/70" />
       </div>
 
       {/* Subtle rotating 360° orbital ring */}
@@ -231,7 +231,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
       </svg>
 
       {/* Foreground Typography Grid */}
-      <div className="relative z-30 mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-4 pt-20 pb-20 sm:px-8 lg:flex-row lg:items-center lg:px-12 lg:pb-20">
+      <div className="relative z-30 mx-auto flex h-full w-full max-w-7xl flex-col justify-between px-4 pt-20 pb-20 sm:px-8 lg:flex-row lg:items-center lg:px-12">
         <div className="grid w-full flex-1 grid-cols-1 content-between gap-4 lg:flex-none lg:grid-cols-12 lg:items-center lg:gap-6">
           {/* LEFT: Monumental Chapter Title */}
           <div className="pt-1 lg:col-span-5 lg:pt-0">
@@ -310,7 +310,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                   {chapter.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 font-mono text-[10px] text-white/95"
+                      className="rounded-full border border-white/15 bg-white/6 px-2.5 py-0.5 font-mono text-[10px] text-white/95"
                     >
                       {skill}
                     </span>
@@ -329,7 +329,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <span className="font-mono text-[11px] font-semibold tracking-widest text-white sm:text-xs">
               {chapter.index}
             </span>
-            <div className="relative h-[2px] w-12 overflow-hidden rounded-full bg-white/20 sm:w-28 lg:w-32">
+            <div className="relative h-0.5 w-12 overflow-hidden rounded-full bg-white/20 sm:w-28 lg:w-32">
               <div
                 ref={progressBarRef}
                 className="h-full w-full origin-left bg-[#F58220]"

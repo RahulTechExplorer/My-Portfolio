@@ -84,7 +84,7 @@ export const About: React.FC = () => {
             {/* Subtle ambient orange/slate glow behind console */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 rounded-[36px] bg-gradient-to-tr from-[#F58220]/14 via-transparent to-sky-400/8 blur-2xl"
+              className="pointer-events-none absolute -inset-4 rounded-4xl bg-linear-to-tr from-[#F58220]/14 via-transparent to-sky-400/8 blur-2xl"
             />
 
             <div className="studio-card group relative overflow-hidden rounded-3xl shadow-2xl shadow-black/75 transition-colors duration-300 hover:border-[#F58220]/40">
@@ -131,7 +131,7 @@ export const About: React.FC = () => {
               </div>
 
               {/* Console Body */}
-              <div className="relative min-h-[260px] overflow-x-auto bg-[#06080c] p-4 sm:min-h-[300px] sm:p-6">
+              <div className="relative min-h-65 overflow-x-auto bg-[#06080c] p-4 sm:min-h-75 sm:p-6">
                 {/* Subtle faint grid inside terminal */}
                 <div
                   aria-hidden="true"
@@ -146,7 +146,7 @@ export const About: React.FC = () => {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -8 }}
                       transition={{ duration: 0.24, ease: EASE_PREMIUM }}
-                      className="relative font-mono text-[11px] leading-[1.85] break-words sm:text-[13px] sm:leading-[1.9]"
+                      className="relative font-mono text-[11px] leading-[1.85] wrap-break-word sm:text-[13px] sm:leading-[1.9]"
                     >
                       <p className="text-white/40">{'// Authentic early-career profile'}</p>
                       <p>
@@ -221,7 +221,7 @@ export const About: React.FC = () => {
                         return (
                           <div
                             key={pillar.id}
-                            className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/[0.03] p-3.5 transition-colors hover:border-[#F58220]/40"
+                            className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/3 p-3.5 transition-colors hover:border-[#F58220]/40"
                           >
                             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#F58220]/30 bg-[#F58220]/10 text-[#F58220]">
                               <Icon className="h-4 w-4" />
@@ -259,7 +259,7 @@ export const About: React.FC = () => {
                       transition={{ duration: 0.24, ease: EASE_PREMIUM }}
                       className="relative space-y-4"
                     >
-                      <div className="rounded-2xl border border-[#F58220]/30 bg-[#F58220]/[0.07] p-4">
+                      <div className="rounded-2xl border border-[#F58220]/30 bg-[#F58220]/7 p-4">
                         <div className="flex items-center gap-2.5">
                           <GraduationCap className="h-5 w-5 text-[#F58220]" />
                           <span className="font-mono text-[10px] tracking-[0.2em] text-[#ffae66] uppercase">
@@ -292,7 +292,7 @@ export const About: React.FC = () => {
                         ].map((badge) => (
                           <div
                             key={badge.label}
-                            className="rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5"
+                            className="rounded-xl border border-white/10 bg-white/3 px-3.5 py-2.5"
                           >
                             <p className="font-mono text-[9px] tracking-widest text-[#a1a9b8] uppercase">
                               {badge.label}

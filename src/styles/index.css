@@ -97,8 +97,9 @@ textarea {
 .studio-card {
   background: linear-gradient(160deg, rgba(17, 21, 29, 0.88), rgba(9, 11, 16, 0.92));
   border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+
+  backdrop-filter: blur(12px);
 }
 
 .studio-card-hover {
@@ -120,8 +121,9 @@ textarea {
 .glass-panel {
   background: linear-gradient(160deg, rgba(17, 21, 29, 0.85), rgba(9, 11, 16, 0.9));
   border: 1px solid rgba(255, 255, 255, 0.09);
-  backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+
+  backdrop-filter: blur(14px);
 }
 
 .glass-panel-hover {

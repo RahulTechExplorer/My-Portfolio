@@ -52,7 +52,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
         {/* Colossal Edge-to-Edge Editorial Wordmark */}
         <div className="my-4 overflow-hidden border-y border-white/10 py-5 text-center select-none sm:py-8">
-          <p className="bg-gradient-to-b from-white via-white/90 to-white/45 bg-clip-text font-display text-[clamp(2.25rem,11.2vw,10.5rem)] leading-[0.9] font-bold tracking-[-0.04em] text-transparent uppercase transition-all duration-500 hover:to-[#F58220]/70">
+          <p className="bg-linear-to-b from-white via-white/90 to-white/45 bg-clip-text font-display text-[clamp(2.25rem,11.2vw,10.5rem)] leading-[0.9] font-bold tracking-[-0.04em] text-transparent uppercase transition-all duration-500 hover:to-[#F58220]/70">
             Rahul Kumar
           </p>
         </div>
@@ -101,7 +101,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#a1a9b8] transition-all hover:border-[#F58220] hover:text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/4 text-[#a1a9b8] transition-all hover:border-[#F58220] hover:text-white"
             >
               <Linkedin className="h-4 w-4" />
             </a>
@@ -110,7 +110,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#a1a9b8] transition-all hover:border-[#F58220] hover:text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/4 text-[#a1a9b8] transition-all hover:border-[#F58220] hover:text-white"
             >
               <Github className="h-4 w-4" />
             </a>
@@ -118,7 +118,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <a
                 href={`mailto:${PERSONAL_INFO.email}`}
                 aria-label="Email"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-[#a1a9b8] transition-all hover:border-[#F58220] hover:text-white"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/4 text-[#a1a9b8] transition-all hover:border-[#F58220] hover:text-white"
               >
                 <Mail className="h-4 w-4" />
               </a>

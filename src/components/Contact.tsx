@@ -199,7 +199,7 @@ export const Contact: React.FC = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your full name"
-                    className="w-full rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-[#F58220] focus:outline-none sm:text-sm"
+                    className="w-full rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-[#F58220] focus:outline-hidden sm:text-sm"
                   />
                 </div>
                 <div>
@@ -216,7 +216,7 @@ export const Contact: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-[#F58220] focus:outline-none sm:text-sm"
+                    className="w-full rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-[#F58220] focus:outline-hidden sm:text-sm"
                   />
                 </div>
               </div>
@@ -235,7 +235,7 @@ export const Contact: React.FC = () => {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Opportunity, collaboration, or project inquiry"
-                  className="w-full rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-[#F58220] focus:outline-none sm:text-sm"
+                  className="w-full rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-[#F58220] focus:outline-hidden sm:text-sm"
                 />
               </div>
 
@@ -253,7 +253,7 @@ export const Contact: React.FC = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about your idea, role or project..."
-                  className="w-full resize-none rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-[#F58220] focus:outline-none sm:text-sm"
+                  className="w-full resize-none rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-[#F58220] focus:outline-hidden sm:text-sm"
                 />
               </div>
 

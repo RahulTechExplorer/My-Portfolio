@@ -163,7 +163,7 @@ export const Projects: React.FC = () => {
                 }}
                 className={`group studio-card studio-card-hover flex flex-col overflow-hidden rounded-2xl ${
                   viewMode === 'carousel'
-                    ? 'w-[88vw] max-w-[385px] shrink-0 snap-start sm:w-[360px] lg:w-[385px]'
+                    ? 'w-[88vw] max-w-[385px] shrink-0 snap-start sm:w-90 lg:w-[385px]'
                     : 'w-full'
                 }`}
               >
@@ -179,7 +179,7 @@ export const Projects: React.FC = () => {
                       <span className="h-1.5 w-1.5 rounded-full bg-[#F58220]" />
                       Project {num}
                     </span>
-                    <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-0.5 font-mono text-[10px] text-[#a1a9b8] uppercase">
+                    <span className="rounded-full border border-white/10 bg-white/3 px-2.5 py-0.5 font-mono text-[10px] text-[#a1a9b8] uppercase">
                       {project.category === 'data'
                         ? 'Analytics'
                         : project.category === 'web'

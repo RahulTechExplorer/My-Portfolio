@@ -88,11 +88,11 @@ export const Skills: React.FC = () => {
       <div className="relative space-y-3.5 overflow-hidden py-2">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 bottom-0 left-0 z-10 w-8 bg-gradient-to-r from-[#050608] to-transparent sm:w-24 lg:w-32"
+          className="pointer-events-none absolute top-0 bottom-0 left-0 z-10 w-8 bg-linear-to-r from-[#050608] to-transparent sm:w-24 lg:w-32"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute top-0 right-0 bottom-0 z-10 w-8 bg-gradient-to-l from-[#050608] to-transparent sm:w-24 lg:w-32"
+          className="pointer-events-none absolute top-0 right-0 bottom-0 z-10 w-8 bg-linear-to-l from-[#050608] to-transparent sm:w-24 lg:w-32"
         />
 
         {/* Row 1 — Scrolling Left */}
