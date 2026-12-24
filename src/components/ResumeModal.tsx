@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Download, ExternalLink, FileText, X } from 'lucide-react'
+import { ExternalLink, FileText, X } from 'lucide-react'
 import { EASE_PREMIUM } from '../animations/motionVariants'
 import { PERSONAL_INFO } from '../data/personal'
 
@@ -81,7 +81,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 </div>
               </div>
 
-              {/* Actions: Open in tab, optional Download, Close */}
+              {/* Actions: Open in tab & Close */}
               <div className="flex items-center gap-2">
                 <a
                   href={PERSONAL_INFO.resumePath}
@@ -92,16 +92,6 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 >
                   <ExternalLink className="h-3.5 w-3.5 text-accent" />
                   <span className="hidden sm:inline">Open Tab</span>
-                </a>
-
-                <a
-                  href={PERSONAL_INFO.resumePath}
-                  download={PERSONAL_INFO.resumeFileName}
-                  aria-label="Download resume PDF"
-                  className="inline-flex items-center gap-1.5 rounded-full border border-accent/35 bg-accent/12 px-3 py-2 text-xs font-semibold text-accent-light transition-all hover:bg-accent hover:text-bg-primary sm:px-3.5"
-                >
-                  <Download className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Save PDF</span>
                 </a>
 
                 <button
@@ -119,7 +109,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             {/* Embedded Actual PDF Viewer */}
             <div className="relative flex-1 bg-bg-primary">
               <iframe
-                src={`${PERSONAL_INFO.resumePath}#view=FitH&toolbar=1&navpanes=0`}
+                src={`${PERSONAL_INFO.resumePath}#view=FitH&toolbar=0&navpanes=0`}
                 title={`${PERSONAL_INFO.fullName} Resume PDF`}
                 className="h-full w-full border-0 bg-white"
               />
