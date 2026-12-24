@@ -21,7 +21,7 @@ const DOMAIN_META: Record<
   Python: {
     Icon: Code2,
     color: 'text-[#ffae66]',
-    bg: 'border-[#F58220]/30 bg-[#F58220]/10',
+    bg: 'border-accent/30 bg-accent/10',
   },
   'AI & GenAI': {
     Icon: BrainCircuit,
@@ -43,13 +43,13 @@ export const Certifications: React.FC = () => {
           variants={fadeUpVariant}
           className="mx-auto mb-10 max-w-2xl text-center"
         >
-          <span className="font-mono text-xs font-medium tracking-[0.22em] text-[#F58220] uppercase">
+          <span className="font-mono text-xs font-medium tracking-[0.22em] text-accent uppercase">
             05 / Credentials
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
             Certifications &amp; Learning
           </h2>
-          <p className="mt-3 text-sm text-[#a1a9b8] sm:text-base">
+          <p className="mt-3 text-sm text-text-secondary sm:text-base">
             Structured learning across SQL, Python, Power BI, Data Analytics and
             Generative AI.
           </p>
@@ -79,7 +79,7 @@ export const Certifications: React.FC = () => {
                     >
                       <Icon className="h-5 w-5" />
                     </div>
-                    <Award className="h-4 w-4 text-white/20 transition-colors group-hover:text-[#F58220]" />
+                    <Award className="h-4 w-4 text-white/20 transition-colors group-hover:text-accent" />
                   </div>
 
                   <span className="mt-4 block font-mono text-[10px] tracking-[0.18em] text-[#AAB6C8] uppercase">

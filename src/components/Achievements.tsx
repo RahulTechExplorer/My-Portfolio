@@ -14,7 +14,7 @@ const ICON_MAP = {
 
 export const Achievements: React.FC = () => {
   return (
-    <section id="achievements" className="relative bg-[#050608] py-12 sm:py-14 lg:py-16">
+    <section id="achievements" className="relative bg-bg-primary py-12 sm:py-14 lg:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         <motion.div
           initial="hidden"
@@ -23,7 +23,7 @@ export const Achievements: React.FC = () => {
           variants={fadeUpVariant}
           className="mx-auto mb-10 max-w-2xl text-center"
         >
-          <span className="font-mono text-xs font-medium tracking-[0.22em] text-[#F58220] uppercase">
+          <span className="font-mono text-xs font-medium tracking-[0.22em] text-accent uppercase">
             06 / Recognition &amp; Impact
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
@@ -53,14 +53,14 @@ export const Achievements: React.FC = () => {
                 <div
                   aria-hidden="true"
                   className={`pointer-events-none absolute -top-14 -right-14 h-40 w-40 rounded-full blur-3xl ${
-                    isHero ? 'bg-[#F58220]/20' : 'bg-[#F58220]/8'
+                    isHero ? 'bg-accent/20' : 'bg-accent/8'
                   }`}
                 />
                 <div className="relative flex flex-wrap items-start justify-between gap-4">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[#F58220]/35 bg-[#F58220]/15 text-[#F58220] transition-transform duration-300 group-hover:scale-110">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-accent/35 bg-accent/15 text-accent transition-transform duration-300 group-hover:scale-110">
                     <Icon className="h-6 w-6" />
                   </div>
-                  <span className="rounded-full border border-[#F58220]/35 bg-[#F58220]/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#ffae66]">
+                  <span className="rounded-full border border-accent/35 bg-accent/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#ffae66]">
                     {item.highlight}
                   </span>
                 </div>
@@ -68,7 +68,7 @@ export const Achievements: React.FC = () => {
                 <h3 className="relative mt-5 font-display text-xl font-bold text-white sm:text-2xl">
                   {item.title}
                 </h3>
-                <p className="relative mt-1 font-mono text-xs tracking-wide text-[#F58220]/90 uppercase">
+                <p className="relative mt-1 font-mono text-xs tracking-wide text-accent/90 uppercase">
                   {item.subtitle}
                 </p>
                 <p className="relative mt-3 max-w-xl text-sm leading-relaxed text-[#AAB6C8] sm:text-base">

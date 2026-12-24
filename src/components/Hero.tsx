@@ -150,7 +150,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
     <section
       id="home"
       ref={wrapperRef}
-      className="relative flex h-[100svh] min-h-140 w-full flex-col justify-between overflow-hidden bg-[#050608]"
+      className="relative flex h-[100svh] min-h-140 w-full flex-col justify-between overflow-hidden bg-bg-primary"
     >
       {/* Subtle overhead ambient glow kept high behind head */}
       <div
@@ -198,10 +198,10 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
         </div>
 
         {/* Clean dark bottom vignette blending blazer seamlessly into #050608 */}
-        <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-20 h-32 bg-linear-to-t from-[#050608] via-[#050608]/80 to-transparent lg:h-28" />
+        <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-20 h-32 bg-linear-to-t from-bg-primary via-bg-primary/80 to-transparent lg:h-28" />
         {/* Soft left & right vignettes */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[14%] bg-linear-to-r from-[#050608] to-transparent lg:w-[30%] lg:via-[#050608]/70" />
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-[14%] bg-linear-to-l from-[#050608] to-transparent lg:w-[30%] lg:via-[#050608]/70" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 z-20 w-[14%] bg-linear-to-r from-bg-primary to-transparent lg:w-[30%] lg:via-bg-primary/70" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 w-[14%] bg-linear-to-l from-bg-primary to-transparent lg:w-[30%] lg:via-bg-primary/70" />
       </div>
 
       {/* Subtle rotating 360° orbital ring */}
@@ -244,7 +244,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
               >
                 <p className="mb-1.5 font-mono text-[10px] font-semibold tracking-[0.22em] text-[#cbd5e1] uppercase sm:mb-2 sm:text-xs sm:tracking-[0.26em]">
-                  HI, I&apos;M <span className="text-[#F58220]">RAHUL KUMAR</span>
+                  HI, I&apos;M <span className="text-accent">RAHUL KUMAR</span>
                 </p>
                 <h1 className="font-condensed text-[clamp(2.35rem,9vw,6.1rem)] leading-[0.88] font-extrabold tracking-[-0.015em] text-white uppercase drop-shadow-[0_8px_28px_rgba(0,0,0,0.9)]">
                   <span className="block">{chapter.line1}</span>
@@ -268,7 +268,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
                 className="max-w-xs text-right"
               >
-                <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-[#F58220] uppercase">
+                <p className="font-mono text-[11px] font-semibold tracking-[0.2em] text-accent uppercase">
                   {chapter.sideLabel}
                 </p>
                 <p className="mt-2.5 text-sm leading-relaxed text-white/85 drop-shadow-[0_4px_18px_rgba(0,0,0,0.95)]">
@@ -279,7 +279,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                   {chapter.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="rounded-full border border-white/15 bg-[#050608]/80 px-3 py-1 font-mono text-[10px] font-medium tracking-wide text-white/95 backdrop-blur-md"
+                      className="rounded-full border border-white/15 bg-bg-primary/80 px-3 py-1 font-mono text-[10px] font-medium tracking-wide text-white/95 backdrop-blur-md"
                     >
                       {skill}
                     </span>
@@ -298,9 +298,9 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                className="rounded-2xl border border-white/10 bg-[#050608]/75 p-3.5 backdrop-blur-md sm:p-4"
+                className="rounded-2xl border border-white/10 bg-bg-primary/75 p-3.5 backdrop-blur-md sm:p-4"
               >
-                <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[#F58220] uppercase sm:text-[11px]">
+                <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-accent uppercase sm:text-[11px]">
                   {chapter.sideLabel}
                 </p>
                 <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white/85 sm:text-sm">
@@ -332,7 +332,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <div className="relative h-0.5 w-12 overflow-hidden rounded-full bg-white/20 sm:w-28 lg:w-32">
               <div
                 ref={progressBarRef}
-                className="h-full w-full origin-left bg-[#F58220]"
+                className="h-full w-full origin-left bg-accent"
                 style={{ transform: 'scaleX(0.08)' }}
               />
             </div>
@@ -349,7 +349,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
                   aria-label={`Jump to chapter ${c.index}: ${c.line1} ${c.line2}`}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
                     idx === activeChapter
-                      ? 'w-4 bg-[#F58220] sm:w-5'
+                      ? 'w-4 bg-accent sm:w-5'
                       : 'w-1.5 bg-white/35 hover:bg-white/70'
                   }`}
                 />
@@ -361,7 +361,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <button
               type="button"
               onClick={() => handleScroll('#projects')}
-              className="rounded-full border border-white/25 bg-[#050608]/80 px-3.5 py-2 text-[11px] font-semibold tracking-wide text-white backdrop-blur-md transition-all hover:border-[#F58220] hover:text-[#F58220] sm:px-6 sm:py-2.5 sm:text-xs"
+              className="rounded-full border border-white/25 bg-bg-primary/80 px-3.5 py-2 text-[11px] font-semibold tracking-wide text-white backdrop-blur-md transition-all hover:border-accent hover:text-accent sm:px-6 sm:py-2.5 sm:text-xs"
             >
               Work
               <span className="hidden sm:inline"> · View All</span>
@@ -369,7 +369,7 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
             <a
               href={PERSONAL_INFO.resumePath}
               download={PERSONAL_INFO.resumeFileName}
-              className="rounded-full bg-white px-4 py-2 text-[11px] font-bold tracking-wide text-[#050608] transition-all hover:bg-[#F58220] hover:text-[#050608] sm:px-6 sm:py-2.5 sm:text-xs"
+              className="rounded-full bg-white px-4 py-2 text-[11px] font-bold tracking-wide text-bg-primary transition-all hover:bg-accent hover:text-bg-primary sm:px-6 sm:py-2.5 sm:text-xs"
             >
               Resume
             </a>

@@ -55,13 +55,13 @@ export const Projects: React.FC = () => {
           variants={fadeUpVariant}
           className="mx-auto mb-8 max-w-2xl text-center"
         >
-          <span className="font-mono text-xs font-medium tracking-[0.22em] text-[#F58220] uppercase">
+          <span className="font-mono text-xs font-medium tracking-[0.22em] text-accent uppercase">
             03 / Selected Work
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
             Featured Engineering Projects
           </h2>
-          <p className="mt-3 text-sm text-[#a1a9b8] sm:text-base">
+          <p className="mt-3 text-sm text-text-secondary sm:text-base">
             Curated across Data Analytics, Web Development and AI/ML — linked directly
             to verified GitHub repositories.
           </p>
@@ -85,8 +85,8 @@ export const Projects: React.FC = () => {
                   onClick={() => setActiveFilter(filter.id)}
                   className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-all ${
                     isActive
-                      ? 'border-[#F58220] bg-[#F58220] text-[#050608]'
-                      : 'border-white/10 bg-[#0d1017] text-[#a1a9b8] hover:border-white/25 hover:text-white'
+                      ? 'border-accent bg-accent text-bg-primary'
+                      : 'border-white/10 bg-[#0d1017] text-text-secondary hover:border-white/25 hover:text-white'
                   }`}
                 >
                   {filter.label}
@@ -101,7 +101,7 @@ export const Projects: React.FC = () => {
               onClick={() =>
                 setViewMode((prev) => (prev === 'carousel' ? 'grid' : 'carousel'))
               }
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0d1017] px-3.5 py-2 font-mono text-[11px] text-[#a1a9b8] transition-colors hover:border-[#F58220]/50 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0d1017] px-3.5 py-2 font-mono text-[11px] text-text-secondary transition-colors hover:border-accent/50 hover:text-white"
             >
               {viewMode === 'carousel' ? (
                 <>
@@ -122,7 +122,7 @@ export const Projects: React.FC = () => {
                   type="button"
                   onClick={() => scrollTrack('left')}
                   aria-label="Scroll projects left"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0d1017] text-white transition-colors hover:border-[#F58220] hover:text-[#F58220]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0d1017] text-white transition-colors hover:border-accent hover:text-accent"
                 >
                   <ArrowLeft className="h-4 w-4" />
                 </button>
@@ -130,7 +130,7 @@ export const Projects: React.FC = () => {
                   type="button"
                   onClick={() => scrollTrack('right')}
                   aria-label="Scroll projects right"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0d1017] text-white transition-colors hover:border-[#F58220] hover:text-[#F58220]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0d1017] text-white transition-colors hover:border-accent hover:text-accent"
                 >
                   <ArrowRight className="h-4 w-4" />
                 </button>
@@ -175,11 +175,11 @@ export const Projects: React.FC = () => {
                 {/* Editorial Card Content */}
                 <div className="flex flex-1 flex-col p-6">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.2em] text-[#F58220] uppercase">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[#F58220]" />
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.2em] text-accent uppercase">
+                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
                       Project {num}
                     </span>
-                    <span className="rounded-full border border-white/10 bg-white/3 px-2.5 py-0.5 font-mono text-[10px] text-[#a1a9b8] uppercase">
+                    <span className="rounded-full border border-white/10 bg-white/3 px-2.5 py-0.5 font-mono text-[10px] text-text-secondary uppercase">
                       {project.category === 'data'
                         ? 'Analytics'
                         : project.category === 'web'
@@ -191,7 +191,7 @@ export const Projects: React.FC = () => {
                   <h3 className="mt-3 font-display text-xl font-bold text-white transition-colors group-hover:text-[#ffae66]">
                     {project.title}
                   </h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#a1a9b8]">
+                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-text-secondary">
                     {project.description}
                   </p>
 
@@ -201,7 +201,7 @@ export const Projects: React.FC = () => {
                       {project.metrics.map((m) => (
                         <span
                           key={m.label}
-                          className="rounded-lg border border-[#F58220]/25 bg-[#F58220]/10 px-2.5 py-1 font-mono text-[10px] text-[#ffd4ad]"
+                          className="rounded-lg border border-accent/25 bg-accent/10 px-2.5 py-1 font-mono text-[10px] text-[#ffd4ad]"
                         >
                           {m.value} {m.label}
                         </span>
@@ -214,7 +214,7 @@ export const Projects: React.FC = () => {
                     {project.technologies.slice(0, 4).map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md border border-white/10 bg-[#050608] px-2 py-0.5 font-mono text-[10px] text-[#a1a9b8]"
+                        className="rounded-md border border-white/10 bg-bg-primary px-2 py-0.5 font-mono text-[10px] text-text-secondary"
                       >
                         {tech}
                       </span>
@@ -226,7 +226,7 @@ export const Projects: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold tracking-wider text-white uppercase transition-colors hover:text-[#F58220]"
+                      className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold tracking-wider text-white uppercase transition-colors hover:text-accent"
                     >
                       <span>Details</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -237,7 +237,7 @@ export const Projects: React.FC = () => {
                         href={project.githubUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-[#F58220] uppercase transition-colors hover:text-white"
+                        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-accent uppercase transition-colors hover:text-white"
                       >
                         <Github className="h-3.5 w-3.5" />
                         <span>Code →</span>
@@ -282,7 +282,7 @@ export const Projects: React.FC = () => {
                 type="button"
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
-                className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#050608]/85 text-white transition-colors hover:border-[#F58220] hover:text-[#F58220]"
+                className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-bg-primary/85 text-white transition-colors hover:border-accent hover:text-accent"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -295,7 +295,7 @@ export const Projects: React.FC = () => {
               </div>
 
               <div className="p-6 sm:p-8">
-                <span className="font-mono text-xs tracking-[0.2em] text-[#F58220] uppercase">
+                <span className="font-mono text-xs tracking-[0.2em] text-accent uppercase">
                   {selectedProject.subtitle}
                 </span>
                 <h3
@@ -304,7 +304,7 @@ export const Projects: React.FC = () => {
                 >
                   {selectedProject.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#a1a9b8]">
+                <p className="mt-3 text-sm leading-relaxed text-text-secondary">
                   {selectedProject.description}
                 </p>
 
@@ -314,7 +314,7 @@ export const Projects: React.FC = () => {
                       key={h}
                       className="flex items-start gap-2.5 text-sm text-white/85"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F58220]" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                       <span>{h}</span>
                     </li>
                   ))}
@@ -324,7 +324,7 @@ export const Projects: React.FC = () => {
                   {selectedProject.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-full border border-white/10 bg-[#050608] px-3 py-1 font-mono text-xs text-white/90"
+                      className="rounded-full border border-white/10 bg-bg-primary px-3 py-1 font-mono text-xs text-white/90"
                     >
                       {tech}
                     </span>
@@ -337,14 +337,14 @@ export const Projects: React.FC = () => {
                       href={selectedProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-[#F58220] px-6 py-2.5 text-sm font-bold text-[#050608] transition-all hover:bg-[#ff963c]"
+                      className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-bold text-bg-primary transition-all hover:bg-[#ff963c]"
                     >
                       <Github className="h-4 w-4" />
                       <span>Open GitHub Repo</span>
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
                   ) : (
-                    <span className="font-mono text-xs text-[#a1a9b8]">
+                    <span className="font-mono text-xs text-text-secondary">
                       Featured on resume — no public repository linked.
                     </span>
                   )}
@@ -352,7 +352,7 @@ export const Projects: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setSelectedProject(null)}
-                    className="rounded-full border border-white/15 px-5 py-2 text-sm text-[#a1a9b8] transition-colors hover:border-white/30 hover:text-white"
+                    className="rounded-full border border-white/15 px-5 py-2 text-sm text-text-secondary transition-colors hover:border-white/30 hover:text-white"
                   >
                     Close
                   </button>

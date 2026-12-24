@@ -36,7 +36,7 @@ export const Experience: React.FC = () => {
   }, [])
 
   return (
-    <section id="experience" className="relative bg-[#050608] py-14 sm:py-16 lg:py-20">
+    <section id="experience" className="relative bg-bg-primary py-14 sm:py-16 lg:py-20">
       <div className="section-divider mx-auto mb-12 max-w-6xl opacity-65" />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -48,13 +48,13 @@ export const Experience: React.FC = () => {
           variants={fadeUpVariant}
           className="mx-auto mb-12 max-w-2xl text-center"
         >
-          <span className="font-mono text-xs font-medium tracking-[0.22em] text-[#F58220] uppercase">
+          <span className="font-mono text-xs font-medium tracking-[0.22em] text-accent uppercase">
             04 / Journey
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
             Experience &amp; Practice
           </h2>
-          <p className="mt-3 text-sm text-[#a1a9b8] sm:text-base">
+          <p className="mt-3 text-sm text-text-secondary sm:text-base">
             Internships and structured hands-on academic experience across applied AI,
             data analytics and modern web development.
           </p>
@@ -71,7 +71,7 @@ export const Experience: React.FC = () => {
           <div
             ref={lineProgressRef}
             aria-hidden="true"
-            className="absolute top-2 bottom-2 left-4 w-0.5 origin-top bg-linear-to-b from-[#F58220] via-[#ffae66] to-[#F58220] shadow-[0_0_12px_rgba(245,130,32,0.5)] sm:left-5 md:left-1/2 md:-translate-x-1/2"
+            className="absolute top-2 bottom-2 left-4 w-0.5 origin-top bg-linear-to-b from-accent via-[#ffae66] to-accent shadow-[0_0_12px_rgba(245,130,32,0.5)] sm:left-5 md:left-1/2 md:-translate-x-1/2"
           />
 
           <div className="space-y-12">
@@ -92,7 +92,7 @@ export const Experience: React.FC = () => {
                   {/* Node marker */}
                   <div
                     aria-hidden="true"
-                    className="absolute top-6 left-4 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border-2 border-[#F58220] bg-[#050608] text-[#F58220] shadow-[0_0_22px_rgba(245,130,32,0.38)] sm:left-5 sm:h-10 sm:w-10 md:left-1/2"
+                    className="absolute top-6 left-4 z-10 flex h-9 w-9 -translate-x-1/2 items-center justify-center rounded-full border-2 border-accent bg-bg-primary text-accent shadow-[0_0_22px_rgba(245,130,32,0.38)] sm:left-5 sm:h-10 sm:w-10 md:left-1/2"
                   >
                     <Icon className="h-4 w-4" />
                   </div>
@@ -107,11 +107,11 @@ export const Experience: React.FC = () => {
                   >
                     <article className="glass-panel glass-panel-hover rounded-3xl p-6 sm:p-7">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="rounded-full border border-[#F58220]/35 bg-[#F58220]/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#ffae66]">
+                        <span className="rounded-full border border-accent/35 bg-accent/10 px-3 py-1 font-mono text-[11px] font-semibold text-[#ffae66]">
                           {item.type}
                         </span>
                         <span className="inline-flex items-center gap-1.5 font-mono text-xs text-[#AAB6C8]">
-                          <Calendar className="h-3.5 w-3.5 text-[#F58220]" />
+                          <Calendar className="h-3.5 w-3.5 text-accent" />
                           {item.duration}
                         </span>
                       </div>
@@ -125,7 +125,7 @@ export const Experience: React.FC = () => {
 
                       {item.location && (
                         <p className="mt-1.5 inline-flex items-center gap-1.5 text-xs text-[#AAB6C8]">
-                          <MapPin className="h-3.5 w-3.5 text-[#F58220]" />
+                          <MapPin className="h-3.5 w-3.5 text-accent" />
                           {item.location}
                         </p>
                       )}
@@ -140,7 +140,7 @@ export const Experience: React.FC = () => {
                             key={point}
                             className="flex items-start gap-2.5 text-sm leading-relaxed text-white/85"
                           >
-                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F58220]" />
+                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
                             <span>{point}</span>
                           </li>
                         ))}

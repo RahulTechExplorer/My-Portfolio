@@ -59,14 +59,14 @@ export default function App() {
   }, [])
 
   return (
-    <div className="relative min-h-screen bg-[#050608] text-white">
+    <div className="relative min-h-screen bg-bg-primary text-white">
       <Preloader onComplete={handlePreloaderComplete} />
       <BackgroundEffects />
 
       {/* Accessible skip link */}
       <a
         href="#about"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-[#F58220] focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-[#101827]"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-accent focus:px-5 focus:py-2.5 focus:text-sm focus:font-bold focus:text-[#101827]"
       >
         Skip to content
       </a>

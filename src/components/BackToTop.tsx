@@ -36,7 +36,7 @@ export const BackToTop: React.FC<BackToTopProps> = ({ onClick }) => {
           exit={{ opacity: 0, y: 16, scale: 0.85 }}
           transition={{ duration: 0.25 }}
           aria-label="Back to top"
-          className="fixed right-6 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-[#F58220]/50 bg-[#0d1017]/90 text-[#F58220] shadow-xl shadow-black/60 backdrop-blur-md transition-colors hover:bg-[#F58220] hover:text-[#050608]"
+          className="fixed right-6 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-accent/50 bg-[#0d1017]/90 text-accent shadow-xl shadow-black/60 backdrop-blur-md transition-colors hover:bg-accent hover:text-bg-primary"
         >
           <ArrowUp className="h-5 w-5" />
         </motion.button>

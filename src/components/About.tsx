@@ -84,14 +84,14 @@ export const About: React.FC = () => {
             {/* Subtle ambient orange/slate glow behind console */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-4 rounded-4xl bg-linear-to-tr from-[#F58220]/14 via-transparent to-sky-400/8 blur-2xl"
+              className="pointer-events-none absolute -inset-4 rounded-4xl bg-linear-to-tr from-accent/14 via-transparent to-sky-400/8 blur-2xl"
             />
 
-            <div className="studio-card group relative overflow-hidden rounded-3xl shadow-2xl shadow-black/75 transition-colors duration-300 hover:border-[#F58220]/40">
+            <div className="studio-card group relative overflow-hidden rounded-3xl shadow-2xl shadow-black/75 transition-colors duration-300 hover:border-accent/40">
               {/* Top window chrome + interactive tabs */}
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0b0e15] px-4 py-3">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
-                  <span className="h-2.5 w-2.5 rounded-full bg-[#F58220]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-accent" />
                   <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
                   <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
                 </div>
@@ -112,15 +112,15 @@ export const About: React.FC = () => {
                         onClick={() => setActiveTab(tab.id)}
                         className={`relative rounded-lg px-2.5 py-1 font-mono text-[10px] font-medium transition-colors sm:text-[11px] ${
                           isActive
-                            ? 'text-[#050608]'
-                            : 'text-[#a1a9b8] hover:text-white'
+                            ? 'text-bg-primary'
+                            : 'text-text-secondary hover:text-white'
                         }`}
                       >
                         {isActive && (
                           <motion.span
                             layoutId="about-console-tab"
                             transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                            className="absolute inset-0 rounded-lg bg-[#F58220]"
+                            className="absolute inset-0 rounded-lg bg-accent"
                           />
                         )}
                         <span className="relative z-10">{tab.label}</span>
@@ -157,17 +157,17 @@ export const About: React.FC = () => {
                       </p>
                       <div className="pl-4">
                         <p>
-                          <span className="text-[#a1a9b8]">name:</span>{' '}
+                          <span className="text-text-secondary">name:</span>{' '}
                           <span className="text-[#ffae66]">&quot;Rahul Kumar&quot;</span>
                           <span className="text-white/50">,</span>
                         </p>
                         <p>
-                          <span className="text-[#a1a9b8]">base:</span>{' '}
+                          <span className="text-text-secondary">base:</span>{' '}
                           <span className="text-[#ffae66]">&quot;Hyderabad, India&quot;</span>
                           <span className="text-white/50">,</span>
                         </p>
                         <p>
-                          <span className="text-[#a1a9b8]">focus:</span>{' '}
+                          <span className="text-text-secondary">focus:</span>{' '}
                           <span className="text-white/70">[</span>
                           <span className="text-emerald-300">&quot;Web&quot;</span>
                           <span className="text-white/50">, </span>
@@ -179,30 +179,30 @@ export const About: React.FC = () => {
                           <span className="text-white/70">],</span>
                         </p>
                         <p>
-                          <span className="text-[#a1a9b8]">degree:</span>{' '}
+                          <span className="text-text-secondary">degree:</span>{' '}
                           <span className="text-[#ffae66]">&quot;B.Tech AI &amp; ML&quot;</span>
                           <span className="text-white/50">,</span>
                         </p>
                         <p>
-                          <span className="text-[#a1a9b8]">batch:</span>{' '}
+                          <span className="text-text-secondary">batch:</span>{' '}
                           <span className="text-sky-300">&quot;2022–2026&quot;</span>
                           <span className="text-white/50">,</span>
                         </p>
                         <p>
-                          <span className="text-[#a1a9b8]">cgpa:</span>{' '}
-                          <span className="text-[#F58220] font-semibold">7.58</span>
+                          <span className="text-text-secondary">cgpa:</span>{' '}
+                          <span className="text-accent font-semibold">7.58</span>
                           <span className="text-white/50">,</span>
                         </p>
                         <p>
-                          <span className="text-[#a1a9b8]">openToWork:</span>{' '}
+                          <span className="text-text-secondary">openToWork:</span>{' '}
                           <span className="text-emerald-400">true</span>
                         </p>
                       </div>
                       <p className="text-white/75">{'};'}</p>
                       <p className="mt-2 flex items-center gap-2 text-[11px] text-white/45">
-                        <Terminal className="h-3.5 w-3.5 text-[#F58220]" />
+                        <Terminal className="h-3.5 w-3.5 text-accent" />
                         <span>rahul.build() → learning &amp; shipping</span>
-                        <span className="inline-block h-3.5 w-1.5 animate-pulse bg-[#F58220]" />
+                        <span className="inline-block h-3.5 w-1.5 animate-pulse bg-accent" />
                       </p>
                     </motion.div>
                   )}
@@ -221,23 +221,23 @@ export const About: React.FC = () => {
                         return (
                           <div
                             key={pillar.id}
-                            className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/3 p-3.5 transition-colors hover:border-[#F58220]/40"
+                            className="flex items-start gap-3.5 rounded-2xl border border-white/10 bg-white/3 p-3.5 transition-colors hover:border-accent/40"
                           >
-                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#F58220]/30 bg-[#F58220]/10 text-[#F58220]">
+                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent/10 text-accent">
                               <Icon className="h-4 w-4" />
                             </div>
                             <div className="min-w-0 flex-1">
                               <h3 className="font-display text-sm font-bold text-white">
                                 {pillar.title}
                               </h3>
-                              <p className="mt-0.5 text-xs leading-snug text-[#a1a9b8]">
+                              <p className="mt-0.5 text-xs leading-snug text-text-secondary">
                                 {pillar.description}
                               </p>
                               <div className="mt-2 flex flex-wrap gap-1.5">
                                 {pillar.highlights.map((h) => (
                                   <span
                                     key={h}
-                                    className="rounded-md border border-white/10 bg-[#050608] px-2 py-0.5 font-mono text-[10px] text-[#ffae66]"
+                                    className="rounded-md border border-white/10 bg-bg-primary px-2 py-0.5 font-mono text-[10px] text-[#ffae66]"
                                   >
                                     {h}
                                   </span>
@@ -259,9 +259,9 @@ export const About: React.FC = () => {
                       transition={{ duration: 0.24, ease: EASE_PREMIUM }}
                       className="relative space-y-4"
                     >
-                      <div className="rounded-2xl border border-[#F58220]/30 bg-[#F58220]/7 p-4">
+                      <div className="rounded-2xl border border-accent/30 bg-accent/7 p-4">
                         <div className="flex items-center gap-2.5">
-                          <GraduationCap className="h-5 w-5 text-[#F58220]" />
+                          <GraduationCap className="h-5 w-5 text-accent" />
                           <span className="font-mono text-[10px] tracking-[0.2em] text-[#ffae66] uppercase">
                             Undergraduate Degree
                           </span>
@@ -269,15 +269,15 @@ export const About: React.FC = () => {
                         <h3 className="mt-2.5 font-display text-base font-bold text-white">
                           {PERSONAL_INFO.education.institution}
                         </h3>
-                        <p className="mt-1 text-xs text-[#a1a9b8]">
+                        <p className="mt-1 text-xs text-text-secondary">
                           {PERSONAL_INFO.education.degree} —{' '}
                           {PERSONAL_INFO.education.branch}
                         </p>
                         <div className="mt-3 flex flex-wrap gap-2 font-mono text-[10px]">
-                          <span className="rounded-full border border-white/10 bg-[#050608] px-2.5 py-1 text-white/90">
+                          <span className="rounded-full border border-white/10 bg-bg-primary px-2.5 py-1 text-white/90">
                             {PERSONAL_INFO.education.period}
                           </span>
-                          <span className="rounded-full border border-[#F58220]/40 bg-[#050608] px-2.5 py-1 font-semibold text-[#ffae66]">
+                          <span className="rounded-full border border-accent/40 bg-bg-primary px-2.5 py-1 font-semibold text-[#ffae66]">
                             CGPA {PERSONAL_INFO.education.cgpa}
                           </span>
                         </div>
@@ -294,7 +294,7 @@ export const About: React.FC = () => {
                             key={badge.label}
                             className="rounded-xl border border-white/10 bg-white/3 px-3.5 py-2.5"
                           >
-                            <p className="font-mono text-[9px] tracking-widest text-[#a1a9b8] uppercase">
+                            <p className="font-mono text-[9px] tracking-widest text-text-secondary uppercase">
                               {badge.label}
                             </p>
                             <p className="mt-0.5 text-xs font-semibold text-white">
@@ -314,8 +314,8 @@ export const About: React.FC = () => {
                   <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
                   Open to Opportunities
                 </span>
-                <span className="inline-flex items-center gap-1 text-[#a1a9b8]">
-                  <MapPin className="h-3 w-3 text-[#F58220]" />
+                <span className="inline-flex items-center gap-1 text-text-secondary">
+                  <MapPin className="h-3 w-3 text-accent" />
                   Hyderabad · 2026
                 </span>
               </div>
@@ -331,7 +331,7 @@ export const About: React.FC = () => {
             custom={1}
             className="lg:col-span-7"
           >
-            <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.22em] text-[#F58220] uppercase">
+            <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.22em] text-accent uppercase">
               <Sparkles className="h-3.5 w-3.5" />
               01 / Beyond the Code
             </span>
@@ -341,7 +341,7 @@ export const About: React.FC = () => {
               <span className="orange-text-gradient">Rahul Kumar</span>
             </h2>
 
-            <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-[#a1a9b8] sm:text-base">
+            <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-text-secondary sm:text-base">
               {PERSONAL_INFO.introParagraphs.map((p, i) => (
                 <p key={i}>{p}</p>
               ))}
@@ -354,7 +354,7 @@ export const About: React.FC = () => {
                   <h3 className="font-display text-base font-bold text-white">
                     {pillar.title}
                   </h3>
-                  <p className="mt-1 font-mono text-[10px] tracking-[0.14em] text-[#F58220] uppercase">
+                  <p className="mt-1 font-mono text-[10px] tracking-[0.14em] text-accent uppercase">
                     {pillar.highlights[0]}
                   </p>
                 </div>
@@ -368,10 +368,10 @@ export const About: React.FC = () => {
                   <p className="font-display text-xl font-bold text-white sm:text-3xl">
                     <AnimatedCounter value={stat.value} suffix={stat.suffix} />
                   </p>
-                  <p className="mt-0.5 text-[11px] leading-tight font-semibold text-[#F58220] sm:text-xs">
+                  <p className="mt-0.5 text-[11px] leading-tight font-semibold text-accent sm:text-xs">
                     {stat.label}
                   </p>
-                  <p className="mt-0.5 hidden font-mono text-[10px] text-[#a1a9b8] sm:block">
+                  <p className="mt-0.5 hidden font-mono text-[10px] text-text-secondary sm:block">
                     {stat.context}
                   </p>
                 </div>
@@ -379,8 +379,8 @@ export const About: React.FC = () => {
             </div>
 
             {/* Subtle inline degree summary */}
-            <p className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-[#a1a9b8]">
-              <GraduationCap className="h-3.5 w-3.5 text-[#F58220]" />
+            <p className="mt-6 flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[11px] text-text-secondary">
+              <GraduationCap className="h-3.5 w-3.5 text-accent" />
               <span className="text-white/90">{PERSONAL_INFO.education.institution}</span>
               <span className="text-white/30">·</span>
               <span>B.Tech AI &amp; ML ({PERSONAL_INFO.education.period})</span>

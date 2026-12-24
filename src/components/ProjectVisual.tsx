@@ -32,7 +32,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, title }) => 
           className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-linear-to-br from-[#0e1726] via-[#132033] to-[#0b1320] p-5"
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] tracking-widest text-[#F58220] uppercase">
+            <span className="font-mono text-[10px] tracking-widest text-accent uppercase">
               Power BI · SQL · Pandas
             </span>
             <span className="rounded-full bg-emerald-400/15 px-2 py-0.5 font-mono text-[10px] text-emerald-300">
@@ -46,7 +46,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, title }) => 
               <p className="font-mono text-[9px] text-[#AAB6C8]">Revenue</p>
               <p className="font-display text-sm font-bold text-white">$233K</p>
             </div>
-            <div className="rounded-xl border border-[#F58220]/30 bg-[#F58220]/10 p-2.5">
+            <div className="rounded-xl border border-accent/30 bg-accent/10 p-2.5">
               <p className="font-mono text-[9px] text-[#ffae66]">Loyal</p>
               <p className="font-display text-sm font-bold text-white">80%</p>
             </div>
@@ -93,7 +93,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, title }) => 
                   i < 4
                     ? 'border-emerald-400/30 bg-emerald-400/20'
                     : i === 6 || i === 10
-                      ? 'border-[#F58220]/30 bg-[#F58220]/15'
+                      ? 'border-accent/30 bg-accent/15'
                       : 'border-white/10 bg-white/4'
                 }`}
               />
@@ -102,7 +102,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, title }) => 
 
           <div className="flex items-center justify-between rounded-xl border border-white/10 bg-black/20 px-3 py-2">
             <div className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-full border-[5px] border-emerald-400/80 border-r-[#F58220] border-b-sky-400/70" />
+              <div className="h-8 w-8 rounded-full border-[5px] border-emerald-400/80 border-r-accent border-b-sky-400/70" />
               <div className="space-y-1">
                 <div className="h-1.5 w-16 rounded-full bg-white/30" />
                 <div className="h-1.5 w-10 rounded-full bg-emerald-400/50" />
@@ -118,7 +118,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, title }) => 
         <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-linear-to-br from-[#101c34] via-[#172642] to-[#0e1526] p-5">
           <div className="flex items-center justify-between">
             <span className="font-display text-xs font-bold tracking-wide text-white">
-              Rahul <span className="text-[#F58220]">EduHub</span>
+              Rahul <span className="text-accent">EduHub</span>
             </span>
             <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/40 bg-emerald-400/15 px-2.5 py-0.5 font-mono text-[10px] font-semibold text-emerald-300">
               <Gauge className="h-3 w-3" /> 95+ Score
@@ -138,7 +138,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, title }) => 
               >
                 <div
                   className={`mx-auto mb-1.5 h-2 w-8 rounded-full ${
-                    i === 1 ? 'bg-[#F58220]' : 'bg-sky-400/60'
+                    i === 1 ? 'bg-accent' : 'bg-sky-400/60'
                   }`}
                 />
                 <span className="font-mono text-[10px] text-white/80">{label}</span>
@@ -165,7 +165,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, title }) => 
               <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/20 bg-[#0d111a]">
                 <Watch className="h-8 w-8 text-amber-300 transition-transform duration-500 group-hover:rotate-12" />
               </div>
-              <Clock className="absolute -right-1 -bottom-1 h-4 w-4 text-[#F58220]" />
+              <Clock className="absolute -right-1 -bottom-1 h-4 w-4 text-accent" />
             </div>
           </div>
 
@@ -180,7 +180,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, title }) => 
       return (
         <div className="relative flex h-full w-full flex-col justify-between overflow-hidden bg-linear-to-br from-[#231411] via-[#1a1622] to-[#101827] p-5">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 font-display text-sm font-bold text-[#F58220]">
+            <span className="inline-flex items-center gap-1.5 font-display text-sm font-bold text-accent">
               <UtensilsCrossed className="h-4 w-4" /> Zwigato
             </span>
             <span className="font-mono text-[10px] text-white/60">Responsive UI</span>
@@ -216,7 +216,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, title }) => 
             <span className="font-display text-xs font-bold text-white">
               Task Flow
             </span>
-            <span className="rounded-full bg-[#F58220]/15 px-2 py-0.5 font-mono text-[10px] text-[#ffae66]">
+            <span className="rounded-full bg-accent/15 px-2 py-0.5 font-mono text-[10px] text-[#ffae66]">
               localStorage
             </span>
           </div>
@@ -233,7 +233,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, title }) => 
               >
                 <CheckCircle2
                   className={`h-4 w-4 shrink-0 ${
-                    task.done ? 'text-[#F58220]' : 'text-white/25'
+                    task.done ? 'text-accent' : 'text-white/25'
                   }`}
                 />
                 <span
@@ -314,7 +314,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, title }) => 
             <span className="font-mono text-[10px] text-white/55">DistilGPT-2</span>
           </div>
           <div className="space-y-2">
-            <div className="ml-auto w-3/4 rounded-2xl rounded-tr-sm bg-[#F58220]/20 px-3 py-2 text-[10px] text-white/90">
+            <div className="ml-auto w-3/4 rounded-2xl rounded-tr-sm bg-accent/20 px-3 py-2 text-[10px] text-white/90">
               Symptom guidance query
             </div>
             <div className="w-4/5 rounded-2xl rounded-tl-sm border border-white/10 bg-white/5 px-3 py-2 text-[10px] text-emerald-200">
@@ -341,7 +341,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, title }) => 
                 key={i}
                 className={`h-5 w-5 rounded-full ${
                   cell === 1
-                    ? 'bg-[#F58220] shadow-[0_0_8px_rgba(245,130,32,0.6)]'
+                    ? 'bg-accent shadow-[0_0_8px_rgba(245,130,32,0.6)]'
                     : cell === 2
                       ? 'bg-sky-300 shadow-[0_0_8px_rgba(125,211,252,0.5)]'
                       : 'bg-[#101827]'
@@ -373,7 +373,7 @@ export const ProjectVisual: React.FC<ProjectVisualProps> = ({ type, title }) => 
                 key={k}
                 className={`rounded-lg py-1.5 text-center ${
                   i === 3 || i === 7
-                    ? 'bg-[#F58220]/25 text-[#ffae66]'
+                    ? 'bg-accent/25 text-[#ffae66]'
                     : 'bg-white/6 text-white/80'
                 }`}
               >

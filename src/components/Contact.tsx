@@ -69,13 +69,13 @@ export const Contact: React.FC = () => {
           variants={fadeUpVariant}
           className="mx-auto mb-10 max-w-2xl text-center"
         >
-          <span className="font-mono text-xs font-medium tracking-[0.22em] text-[#F58220] uppercase">
+          <span className="font-mono text-xs font-medium tracking-[0.22em] text-accent uppercase">
             07 / Contact
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
             Have an Idea? Let&apos;s Build Something.
           </h2>
-          <p className="mt-3 text-sm text-[#a1a9b8] sm:text-base">
+          <p className="mt-3 text-sm text-text-secondary sm:text-base">
             I&apos;m always interested in connecting with people, exploring innovative
             ideas and building meaningful technology solutions.
           </p>
@@ -106,7 +106,7 @@ export const Contact: React.FC = () => {
                       href={`mailto:${PERSONAL_INFO.email}`}
                       className="flex min-w-0 items-center gap-3.5 text-sm text-white transition-colors hover:text-[#ffae66]"
                     >
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F58220]/15 text-[#F58220]">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
                         <Mail className="h-4 w-4" />
                       </span>
                       <span className="truncate font-mono text-xs sm:text-sm">
@@ -117,7 +117,7 @@ export const Contact: React.FC = () => {
                       type="button"
                       onClick={handleCopyEmail}
                       aria-label="Copy email address"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 text-[#AAB6C8] transition-colors hover:border-[#F58220]/50 hover:text-white"
+                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 text-[#AAB6C8] transition-colors hover:border-accent/50 hover:text-white"
                     >
                       {copiedEmail ? (
                         <Check className="h-4 w-4 text-emerald-400" />
@@ -130,9 +130,9 @@ export const Contact: React.FC = () => {
 
                 <a
                   href={PERSONAL_INFO.phoneHref}
-                  className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#101827]/70 p-4 text-sm text-white transition-colors hover:border-[#F58220]/40 hover:text-[#ffae66]"
+                  className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#101827]/70 p-4 text-sm text-white transition-colors hover:border-accent/40 hover:text-[#ffae66]"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F58220]/15 text-[#F58220]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
                     <Phone className="h-4 w-4" />
                   </span>
                   <span className="font-mono text-xs sm:text-sm">
@@ -141,7 +141,7 @@ export const Contact: React.FC = () => {
                 </a>
 
                 <div className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#101827]/70 p-4 text-sm text-[#AAB6C8]">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F58220]/15 text-[#F58220]">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
                     <MapPin className="h-4 w-4" />
                   </span>
                   <span>{PERSONAL_INFO.location}</span>
@@ -153,18 +153,18 @@ export const Contact: React.FC = () => {
                   href={PERSONAL_INFO.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#101827]/70 px-4 py-3 text-sm font-semibold text-white transition-all hover:border-[#F58220]/50 hover:text-[#ffae66]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#101827]/70 px-4 py-3 text-sm font-semibold text-white transition-all hover:border-accent/50 hover:text-[#ffae66]"
                 >
-                  <Linkedin className="h-4 w-4 text-[#F58220]" />
+                  <Linkedin className="h-4 w-4 text-accent" />
                   <span>LinkedIn</span>
                 </a>
                 <a
                   href={PERSONAL_INFO.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#101827]/70 px-4 py-3 text-sm font-semibold text-white transition-all hover:border-[#F58220]/50 hover:text-[#ffae66]"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#101827]/70 px-4 py-3 text-sm font-semibold text-white transition-all hover:border-accent/50 hover:text-[#ffae66]"
                 >
-                  <Github className="h-4 w-4 text-[#F58220]" />
+                  <Github className="h-4 w-4 text-accent" />
                   <span>GitHub</span>
                 </a>
               </div>
@@ -199,7 +199,7 @@ export const Contact: React.FC = () => {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Your full name"
-                    className="w-full rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-[#F58220] focus:outline-hidden sm:text-sm"
+                    className="w-full rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-accent focus:outline-hidden sm:text-sm"
                   />
                 </div>
                 <div>
@@ -216,7 +216,7 @@ export const Contact: React.FC = () => {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-[#F58220] focus:outline-hidden sm:text-sm"
+                    className="w-full rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-accent focus:outline-hidden sm:text-sm"
                   />
                 </div>
               </div>
@@ -235,7 +235,7 @@ export const Contact: React.FC = () => {
                   value={subject}
                   onChange={(e) => setSubject(e.target.value)}
                   placeholder="Opportunity, collaboration, or project inquiry"
-                  className="w-full rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-[#F58220] focus:outline-hidden sm:text-sm"
+                  className="w-full rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-accent focus:outline-hidden sm:text-sm"
                 />
               </div>
 
@@ -253,14 +253,14 @@ export const Contact: React.FC = () => {
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   placeholder="Tell me about your idea, role or project..."
-                  className="w-full resize-none rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-[#F58220] focus:outline-hidden sm:text-sm"
+                  className="w-full resize-none rounded-2xl border border-white/10 bg-[#101827]/80 px-4 py-3.5 text-base text-white placeholder-[#AAB6C8]/45 transition-colors focus:border-accent focus:outline-hidden sm:text-sm"
                 />
               </div>
 
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#F58220] px-7 py-3.5 text-sm font-bold text-[#101827] shadow-[0_12px_34px_-10px_rgba(245,130,32,0.55)] transition-all hover:-translate-y-0.5 hover:bg-[#ff963c]"
+                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-[#101827] shadow-[0_12px_34px_-10px_rgba(245,130,32,0.55)] transition-all hover:-translate-y-0.5 hover:bg-[#ff963c]"
                 >
                   <Send className="h-4 w-4" />
                   <span>{PERSONAL_INFO.email ? 'Compose Email' : 'Connect on LinkedIn'}</span>
@@ -276,7 +276,7 @@ export const Contact: React.FC = () => {
               {draftOpened && (
                 <div
                   role="status"
-                  className="mt-5 rounded-2xl border border-[#F58220]/35 bg-[#F58220]/10 px-4 py-3 text-xs leading-relaxed text-[#ffd7b3]"
+                  className="mt-5 rounded-2xl border border-accent/35 bg-accent/10 px-4 py-3 text-xs leading-relaxed text-[#ffd7b3]"
                 >
                   {PERSONAL_INFO.email ? (
                     <>
