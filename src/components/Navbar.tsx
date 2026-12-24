@@ -5,9 +5,10 @@ import { NAV_LINKS, PERSONAL_INFO } from '../data/personal'
 
 interface NavbarProps {
   onNavigate?: (href: string) => void
+  onOpenResume?: () => void
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
+export const Navbar: React.FC<NavbarProps> = ({ onNavigate, onOpenResume }) => {
   const [scrolled, setScrolled] = useState(false)
   const [activeId, setActiveId] = useState<string>('home')
   const [mobileOpen, setMobileOpen] = useState(false)
@@ -177,13 +178,16 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
               </div>
 
               <div className="space-y-3">
-                <a
-                  href={PERSONAL_INFO.resumePath}
-                  download={PERSONAL_INFO.resumeFileName}
-                  className="flex w-full items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-bold text-bg-primary"
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false)
+                    onOpenResume?.()
+                  }}
+                  className="flex w-full items-center justify-center rounded-full bg-white px-6 py-3.5 text-sm font-bold text-bg-primary transition-colors hover:bg-accent"
                 >
-                  Download Resume
-                </a>
+                  View Resume
+                </button>
                 {PERSONAL_INFO.email && (
                   <p className="text-center font-mono text-xs text-text-secondary">
                     {PERSONAL_INFO.email}

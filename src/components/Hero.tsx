@@ -5,6 +5,7 @@ import { PERSONAL_INFO } from '../data/personal'
 
 interface HeroProps {
   onNavigate?: (href: string) => void
+  onOpenResume?: () => void
 }
 
 /** Normalized seek targets matching each exact angle inside the 10s 360° video */
@@ -17,7 +18,7 @@ const CHAPTER_SEEK_PROGRESS = [0.02, 0.27, 0.49, 0.74] as const
  * - Shows active skill-set label & pills on mobile/tablet as well as desktop
  * - GSAP ScrollTrigger smoothly scrubs video.currentTime with rAF damping
  */
-export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
+export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenResume }) => {
   const wrapperRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const ringOuterRef = useRef<SVGSVGElement>(null)
@@ -366,13 +367,13 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate }) => {
               Work
               <span className="hidden sm:inline"> · View All</span>
             </button>
-            <a
-              href={PERSONAL_INFO.resumePath}
-              download={PERSONAL_INFO.resumeFileName}
+            <button
+              type="button"
+              onClick={onOpenResume}
               className="rounded-full bg-white px-4 py-2 text-[11px] font-bold tracking-wide text-bg-primary transition-all hover:bg-accent hover:text-bg-primary sm:px-6 sm:py-2.5 sm:text-xs"
             >
               Resume
-            </a>
+            </button>
           </div>
         </div>
       </div>

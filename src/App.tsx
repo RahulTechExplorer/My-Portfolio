@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type Lenis from 'lenis'
 import { initSmoothScroll, ScrollTrigger } from './animations/gsapConfig'
 import { About } from './components/About'
@@ -13,10 +13,12 @@ import { Hero } from './components/Hero'
 import { Navbar } from './components/Navbar'
 import { Preloader } from './components/Preloader'
 import { Projects } from './components/Projects'
+import { ResumeModal } from './components/ResumeModal'
 import { Skills } from './components/Skills'
 
 export default function App() {
   const lenisRef = useRef<Lenis | null>(null)
+  const [resumeOpen, setResumeOpen] = useState(false)
 
   useEffect(() => {
     const { lenis, destroy } = initSmoothScroll()
@@ -71,10 +73,16 @@ export default function App() {
         Skip to content
       </a>
 
-      <Navbar onNavigate={handleNavigate} />
+      <Navbar
+        onNavigate={handleNavigate}
+        onOpenResume={() => setResumeOpen(true)}
+      />
 
       <main>
-        <Hero onNavigate={handleNavigate} />
+        <Hero
+          onNavigate={handleNavigate}
+          onOpenResume={() => setResumeOpen(true)}
+        />
         <About />
         <Skills />
         <Experience />
@@ -86,6 +94,7 @@ export default function App() {
 
       <Footer onNavigate={handleNavigate} />
       <BackToTop onClick={handleBackToTop} />
+      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
   )
 }
