@@ -8,9 +8,6 @@ interface HeroProps {
   onOpenResume?: () => void
 }
 
-/** Normalized seek targets matching each exact angle inside the 10s 360° video */
-const CHAPTER_SEEK_PROGRESS = [0.02, 0.27, 0.49, 0.74] as const
-
 /**
  * Fully responsive pinned 360° scroll-scrub video hero:
  * - Mobile / Tablet / Desktop / Ultrawide safe framing using svh + aspect-4/3
@@ -22,15 +19,12 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenResume }) => {
   const wrapperRef = useRef<HTMLElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
   const ringOuterRef = useRef<SVGSVGElement>(null)
-  const progressBarRef = useRef<HTMLDivElement>(null)
   const targetTimeRef = useRef(0)
   const durationRef = useRef(0)
-  const isManualJumpRef = useRef(false)
   const [activeChapter, setActiveChapter] = useState(0)
   const [videoReady, setVideoReady] = useState(false)
 
   const chapters = PERSONAL_INFO.heroChapters
-  const totalChapters = chapters.length
 
   useEffect(() => {
     const video = videoRef.current
@@ -61,8 +55,6 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenResume }) => {
         if (Math.abs(diff) > 0.014 && !video.seeking) {
           const next = video.currentTime + diff * 0.24
           video.currentTime = Math.max(0, Math.min(durationRef.current - 0.04, next))
-        } else if (isManualJumpRef.current && Math.abs(diff) <= 0.014) {
-          isManualJumpRef.current = false
         }
       }
       rafId = requestAnimationFrame(tick)
@@ -101,16 +93,12 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenResume }) => {
               onUpdate: (self) => {
                 const p = self.progress
 
-                if (!isManualJumpRef.current && durationRef.current > 0) {
+                if (durationRef.current > 0) {
                   targetTimeRef.current = p * Math.max(0, durationRef.current - 0.04)
                 }
 
                 const idx = p < 0.24 ? 0 : p < 0.44 ? 1 : p < 0.65 ? 2 : 3
                 setActiveChapter(idx)
-
-                if (progressBarRef.current) {
-                  progressBarRef.current.style.transform = `scaleX(${Math.max(0.06, p)})`
-                }
               },
             },
           })
@@ -126,18 +114,6 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenResume }) => {
   }, [])
 
   const chapter = chapters[activeChapter]
-
-  const handleJumpChapter = (idx: number) => {
-    setActiveChapter(idx)
-    const p = CHAPTER_SEEK_PROGRESS[idx] ?? 0
-    if (progressBarRef.current) {
-      progressBarRef.current.style.transform = `scaleX(${Math.max(0.06, p)})`
-    }
-    if (durationRef.current > 0) {
-      isManualJumpRef.current = true
-      targetTimeRef.current = p * Math.max(0, durationRef.current - 0.04)
-    }
-  }
 
   const handleScroll = (href: string) => {
     if (onNavigate) {
@@ -323,41 +299,9 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenResume }) => {
         </div>
       </div>
 
-      {/* Bottom Edge Bar: 01/04 Progress Timeline + Angle Jump Dots + CTAs */}
+      {/* Bottom Edge Bar: CTAs */}
       <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-40 pb-4 sm:pb-6">
-        <div className="pointer-events-auto mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-8 lg:px-12">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <span className="font-mono text-[11px] font-semibold tracking-widest text-white sm:text-xs">
-              {chapter.index}
-            </span>
-            <div className="relative h-0.5 w-12 overflow-hidden rounded-full bg-white/20 sm:w-28 lg:w-32">
-              <div
-                ref={progressBarRef}
-                className="h-full w-full origin-left bg-accent"
-                style={{ transform: 'scaleX(0.08)' }}
-              />
-            </div>
-            <span className="font-mono text-[11px] tracking-widest text-white/45 sm:text-xs">
-              0{totalChapters}
-            </span>
-
-            <div className="ml-1 flex items-center gap-1 sm:ml-2 sm:gap-1.5">
-              {chapters.map((c, idx) => (
-                <button
-                  key={c.index}
-                  type="button"
-                  onClick={() => handleJumpChapter(idx)}
-                  aria-label={`Jump to chapter ${c.index}: ${c.line1} ${c.line2}`}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    idx === activeChapter
-                      ? 'w-4 bg-accent sm:w-5'
-                      : 'w-1.5 bg-white/35 hover:bg-white/70'
-                  }`}
-                />
-              ))}
-            </div>
-          </div>
-
+        <div className="pointer-events-auto mx-auto flex max-w-7xl items-center justify-end gap-3 px-4 sm:px-8 lg:px-12">
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"

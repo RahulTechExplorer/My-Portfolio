@@ -69,7 +69,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate, onOpenResume }) => {
       <header
         className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
           scrolled
-            ? 'border-b border-white/10 bg-bg-primary/80 py-3 backdrop-blur-xl'
+            ? 'bg-bg-primary/80 py-3 backdrop-blur-xl'
             : 'bg-linear-to-b from-bg-primary/75 to-transparent py-5'
         }`}
       >
