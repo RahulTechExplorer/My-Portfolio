@@ -1,12 +1,12 @@
-import React, { useMemo, useRef, useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Github,
   Grid,
-  SlidersHorizontal,
+  RefreshCw,
   X,
 } from 'lucide-react'
 import { EASE_PREMIUM, fadeUpVariant } from '../animations/motionVariants'
@@ -18,26 +18,261 @@ import {
 } from '../data/projects'
 import { ProjectVisual } from './ProjectVisual'
 
+interface ProjectCardProps {
+  project: ProjectItem
+  displayIndex: number
+  onOpenDetails: (project: ProjectItem) => void
+}
+
+const ProjectCard: React.FC<ProjectCardProps> = ({
+  project,
+  displayIndex,
+  onOpenDetails,
+}) => {
+  const num = String(displayIndex + 1).padStart(2, '0')
+  return (
+    <article className="group flex h-full w-full flex-col overflow-hidden rounded-3xl border border-white/14 bg-[linear-gradient(160deg,#11141c_0%,#090b10_65%,#0d1017_100%)] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.92)] transition-[border-color,box-shadow] duration-300 hover:border-white/35 hover:shadow-[0_32px_80px_-20px_rgba(0,0,0,0.95),0_0_0_1px_rgba(245,130,32,0.22),0_0_48px_-18px_rgba(245,130,32,0.3)]">
+      {/* Compact visual header */}
+      <div className="relative h-40 overflow-hidden border-b border-white/10 sm:h-44">
+        <ProjectVisual type={project.visual} title={project.title} />
+      </div>
+
+      {/* Editorial Card Content */}
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-md border border-white/12 bg-white/5 px-2.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.18em] text-accent uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+            {num}
+          </span>
+          <span className="font-mono text-[10px] tracking-[0.18em] text-text-secondary uppercase">
+            {project.category === 'data'
+              ? 'Analytics'
+              : project.category === 'web'
+                ? 'Web Dev'
+                : 'AI / ML'}
+          </span>
+        </div>
+
+        <h3 className="mt-3.5 font-display text-lg leading-snug font-bold tracking-tight text-white uppercase transition-colors group-hover:text-[#ffae66] sm:text-xl">
+          {project.title}
+        </h3>
+        <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-text-secondary sm:text-sm">
+          {project.description}
+        </p>
+
+        {/* Highlight bar / metrics pill */}
+        {project.metrics && project.metrics.length > 0 && (
+          <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2">
+            {project.metrics.map((m, idx) => (
+              <span
+                key={m.label}
+                className="font-mono text-[10px] font-medium text-[#ffd4ad]"
+              >
+                {m.value} {m.label}
+                {idx < project.metrics!.length - 1 && (
+                  <span className="ml-2 text-white/25">•</span>
+                )}
+              </span>
+            ))}
+          </div>
+        )}
+
+        {/* Tech pills */}
+        <div className="mt-3.5 flex flex-wrap gap-1.5">
+          {project.technologies.slice(0, 4).map((tech) => (
+            <span
+              key={tech}
+              className="rounded-md border border-white/10 bg-bg-primary/90 px-2.5 py-1 font-mono text-[10px] text-white/75"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {/* Footer Actions */}
+        <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4">
+          <button
+            type="button"
+            onClick={() => onOpenDetails(project)}
+            className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold tracking-wider text-white uppercase transition-colors hover:text-accent"
+          >
+            <span>Details</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </button>
+
+          {project.githubUrl ? (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-accent uppercase transition-colors hover:text-white"
+            >
+              <Github className="h-3.5 w-3.5" />
+              <span>Code →</span>
+            </a>
+          ) : (
+            <span className="font-mono text-[10px] text-white/40 uppercase">
+              Resume Project
+            </span>
+          )}
+        </div>
+      </div>
+    </article>
+  )
+}
+
+/** Cruise speed in cards per second (slow, smooth & readable) */
+const CRUISE_SPEED = 0.22
+
 export const Projects: React.FC = () => {
+  const shouldReduceMotion = useReducedMotion()
   const [activeFilter, setActiveFilter] = useState<ProjectCategory>('all')
-  const [viewMode, setViewMode] = useState<'carousel' | 'grid'>('carousel')
+  const [viewMode, setViewMode] = useState<'rotating' | 'grid'>('rotating')
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null)
-  const scrollerRef = useRef<HTMLDivElement>(null)
+
+  const stageRef = useRef<HTMLDivElement>(null)
+  const slotRefs = useRef<(HTMLDivElement | null)[]>([])
+  const scrollPosRef = useRef(0)
+  const targetStepRef = useRef<number | null>(null)
+  const velocityRef = useRef(1)
+  const hoveredIdxRef = useRef<number | null>(null)
+  const modalOpenRef = useRef(false)
+  const stageWidthRef = useRef(1200)
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'all') return PROJECTS
     return PROJECTS.filter((p) => p.category === activeFilter)
   }, [activeFilter])
 
-  const scrollTrack = (direction: 'left' | 'right') => {
-    const el = scrollerRef.current
+  const useRotatingLayout =
+    viewMode === 'rotating' && !shouldReduceMotion && filteredProjects.length >= 4
+
+  useEffect(() => {
+    modalOpenRef.current = selectedProject !== null
+  }, [selectedProject])
+
+  // Reset carousel position when filter or view changes
+  useEffect(() => {
+    scrollPosRef.current = 0
+    targetStepRef.current = null
+    hoveredIdxRef.current = null
+  }, [activeFilter, viewMode])
+
+  const nudgeCarousel = useCallback(
+    (delta: number) => {
+      const count = filteredProjects.length
+      if (count < 4) return
+      const current = targetStepRef.current ?? Math.round(scrollPosRef.current)
+      targetStepRef.current = current + delta
+    },
+    [filteredProjects.length]
+  )
+
+  // Track stage width cleanly for responsive 3D card spacing
+  useEffect(() => {
+    if (!useRotatingLayout) return
+    const el = stageRef.current
     if (!el) return
-    const delta = Math.max(320, el.clientWidth * 0.72)
-    el.scrollBy({
-      left: direction === 'right' ? delta : -delta,
-      behavior: 'smooth',
-    })
-  }
+
+    const updateWidth = () => {
+      stageWidthRef.current = el.clientWidth || 1200
+    }
+    updateWidth()
+
+    const observer = new ResizeObserver(updateWidth)
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [useRotatingLayout])
+
+  // Silky 60–120fps rAF 3D curved arc engine (zero React re-renders per frame)
+  useEffect(() => {
+    if (!useRotatingLayout) return
+    const count = filteredProjects.length
+    if (count === 0) return
+
+    let rafId = 0
+    let lastTime = performance.now()
+
+    const tick = (now: number) => {
+      const dt = Math.min(0.05, (now - lastTime) / 1000)
+      lastTime = now
+
+      const paused = hoveredIdxRef.current !== null || modalOpenRef.current
+
+      if (targetStepRef.current !== null) {
+        const diffStep = targetStepRef.current - scrollPosRef.current
+        const lerpAmt = 1 - Math.exp(-dt * 6.5)
+        scrollPosRef.current += diffStep * lerpAmt
+        if (Math.abs(diffStep) < 0.004) {
+          scrollPosRef.current = targetStepRef.current
+          targetStepRef.current = null
+        }
+      } else {
+        const targetVel = paused ? 0 : 1
+        velocityRef.current +=
+          (targetVel - velocityRef.current) * (1 - Math.exp(-dt * 7))
+        scrollPosRef.current += CRUISE_SPEED * velocityRef.current * dt
+      }
+
+      const normalized = ((scrollPosRef.current % count) + count) % count
+      const w = stageWidthRef.current
+      const isMobile = w < 640
+      const isTablet = w >= 640 && w < 1024
+      const cardSpacing = isMobile ? 275 : isTablet ? 345 : 410
+      const halfCount = count / 2
+
+      for (let i = 0; i < count; i++) {
+        const node = slotRefs.current[i]
+        if (!node) continue
+
+        // Shortest signed circular distance from active center
+        let diff = i - normalized
+        if (diff > halfCount) diff -= count
+        if (diff < -halfCount) diff += count
+
+        const abs = Math.abs(diff)
+        if (abs > 2.45) {
+          node.style.opacity = '0'
+          node.style.pointerEvents = 'none'
+          node.style.visibility = 'hidden'
+          continue
+        }
+
+        node.style.visibility = 'visible'
+
+        // Smooth concave 3D panoramic arc matching the reference video
+        const tx = diff * cardSpacing
+        const rotY = Math.max(-52, Math.min(52, -diff * 24))
+        const tz = -Math.min(abs, 2.2) * (isMobile ? 40 : 65) + 30
+        const scale = Math.max(0.7, 1 - abs * (isMobile ? 0.14 : 0.115))
+        const isCardHovered = hoveredIdxRef.current === i
+
+        let opacity = 1
+        if (isCardHovered) {
+          opacity = 1
+        } else if (abs <= 1) {
+          opacity = 1 - abs * 0.24
+        } else if (abs <= 2) {
+          opacity = 0.76 - (abs - 1) * 0.48
+        } else {
+          opacity = Math.max(0, 0.28 * (1 - (abs - 2) / 0.45))
+        }
+
+        const zIndex = isCardHovered ? 60 : Math.round(50 - abs * 10)
+        const liftY = isCardHovered ? -8 : 0
+
+        node.style.transform = `translate3d(calc(-50% + ${tx.toFixed(1)}px), calc(-50% + ${liftY}px), ${tz.toFixed(1)}px) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(4)})`
+        node.style.opacity = opacity.toFixed(3)
+        node.style.zIndex = String(zIndex)
+        node.style.pointerEvents = abs <= 1.85 ? 'auto' : 'none'
+      }
+
+      rafId = requestAnimationFrame(tick)
+    }
+
+    rafId = requestAnimationFrame(tick)
+    return () => cancelAnimationFrame(rafId)
+  }, [useRotatingLayout, filteredProjects.length])
 
   return (
     <section
@@ -67,8 +302,8 @@ export const Projects: React.FC = () => {
           </p>
         </motion.div>
 
-        {/* Controls Bar: Filters + View Toggle + Carousel Arrows */}
-        <div className="mb-7 flex flex-wrap items-center justify-between gap-4">
+        {/* Controls Bar: Filters + Rotating Status + Arrows + View Toggle */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div
             role="tablist"
             aria-label="Filter projects by category"
@@ -96,164 +331,144 @@ export const Projects: React.FC = () => {
           </div>
 
           <div className="flex items-center gap-2">
+            {useRotatingLayout && (
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => nudgeCarousel(-1)}
+                  aria-label="Previous project"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0d1017] text-white transition-colors hover:border-accent hover:text-accent"
+                >
+                  <ArrowLeft className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => nudgeCarousel(1)}
+                  aria-label="Next project"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0d1017] text-white transition-colors hover:border-accent hover:text-accent"
+                >
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+
             <button
               type="button"
               onClick={() =>
-                setViewMode((prev) => (prev === 'carousel' ? 'grid' : 'carousel'))
+                setViewMode((prev) => (prev === 'rotating' ? 'grid' : 'rotating'))
               }
               className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0d1017] px-3.5 py-2 font-mono text-[11px] text-text-secondary transition-colors hover:border-accent/50 hover:text-white"
             >
-              {viewMode === 'carousel' ? (
+              {viewMode === 'rotating' ? (
                 <>
                   <Grid className="h-3.5 w-3.5" />
                   <span>Show Grid</span>
                 </>
               ) : (
                 <>
-                  <SlidersHorizontal className="h-3.5 w-3.5" />
-                  <span>Show Track</span>
+                  <RefreshCw className="h-3.5 w-3.5" />
+                  <span>Show Rotating</span>
                 </>
               )}
             </button>
-
-            {viewMode === 'carousel' && (
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => scrollTrack('left')}
-                  aria-label="Scroll projects left"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0d1017] text-white transition-colors hover:border-accent hover:text-accent"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollTrack('right')}
-                  aria-label="Scroll projects right"
-                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-[#0d1017] text-white transition-colors hover:border-accent hover:text-accent"
-                >
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
-            )}
           </div>
         </div>
+      </div>
 
-        {/* Project Cards: Horizontal Scroll Track or Full Grid */}
+      {/* 3D Curved Rotating Showcase OR Static Grid */}
+      {useRotatingLayout ? (
         <div
-          ref={scrollerRef}
-          className={
-            viewMode === 'carousel'
-              ? 'no-scrollbar -mx-5 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10'
-              : 'grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3'
-          }
+          ref={stageRef}
+          className="relative mx-auto h-[500px] w-full max-w-[1600px] overflow-hidden sm:h-[540px]"
+          style={{ perspective: '1350px', perspectiveOrigin: '50% 48%' }}
+          onMouseLeave={() => {
+            hoveredIdxRef.current = null
+          }}
         >
-          {filteredProjects.map((project, index) => {
-            const num = String(index + 1).padStart(2, '0')
-            return (
-              <motion.article
+          {/* Left & Right Obsidian Depth Vignettes */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 left-0 z-40 w-16 bg-linear-to-r from-[#07080b] via-[#07080b]/70 to-transparent sm:w-32 lg:w-44"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 right-0 z-40 w-16 bg-linear-to-l from-[#07080b] via-[#07080b]/70 to-transparent sm:w-32 lg:w-44"
+          />
+
+          {/* Subtle center spotlight glow behind active card */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-1/2 z-0 h-[360px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06)_0%,rgba(245,130,32,0.05)_45%,transparent_75%)] blur-2xl"
+          />
+
+          {/* 3D Cards Stage */}
+          <div
+            className="relative h-full w-full"
+            style={{ transformStyle: 'preserve-3d' }}
+          >
+            {filteredProjects.map((project, index) => (
+              <div
                 key={project.id}
-                initial={{ opacity: 0, y: 20 }}
+                ref={(el) => {
+                  slotRefs.current[index] = el
+                }}
+                onMouseEnter={() => {
+                  hoveredIdxRef.current = index
+                }}
+                onMouseLeave={() => {
+                  if (hoveredIdxRef.current === index) {
+                    hoveredIdxRef.current = null
+                  }
+                }}
+                onFocus={() => {
+                  hoveredIdxRef.current = index
+                }}
+                onBlur={() => {
+                  if (hoveredIdxRef.current === index) {
+                    hoveredIdxRef.current = null
+                  }
+                }}
+                className="absolute top-1/2 left-1/2 h-[440px] w-[285px] will-change-transform sm:h-[470px] sm:w-[345px] lg:w-[385px]"
+                style={{
+                  transformStyle: 'preserve-3d',
+                  opacity: 0,
+                }}
+              >
+                <ProjectCard
+                  project={project}
+                  displayIndex={index}
+                  onOpenDetails={setSelectedProject}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+        <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+          <div className="grid grid-cols-1 items-stretch gap-5 md:grid-cols-2 lg:grid-cols-3">
+            {filteredProjects.map((project, index) => (
+              <motion.div
+                key={project.id}
+                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.15 }}
+                viewport={{ once: true, amount: 'some' }}
                 transition={{
-                  duration: 0.42,
-                  delay: Math.min(index * 0.04, 0.2),
+                  duration: shouldReduceMotion ? 0.01 : 0.42,
+                  delay: shouldReduceMotion ? 0 : (index % 3) * 0.05,
                   ease: EASE_PREMIUM,
                 }}
-                className={`group studio-card studio-card-hover flex flex-col overflow-hidden rounded-2xl ${
-                  viewMode === 'carousel'
-                    ? 'w-[88vw] max-w-[385px] shrink-0 snap-start sm:w-90 lg:w-[385px]'
-                    : 'w-full'
-                }`}
+                className="h-full"
               >
-                {/* Compact visual header */}
-                <div className="relative h-44 overflow-hidden border-b border-white/10">
-                  <ProjectVisual type={project.visual} title={project.title} />
-                </div>
-
-                {/* Editorial Card Content */}
-                <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold tracking-[0.2em] text-accent uppercase">
-                      <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                      Project {num}
-                    </span>
-                    <span className="rounded-full border border-white/10 bg-white/3 px-2.5 py-0.5 font-mono text-[10px] text-text-secondary uppercase">
-                      {project.category === 'data'
-                        ? 'Analytics'
-                        : project.category === 'web'
-                          ? 'Web Dev'
-                          : 'AI / ML'}
-                    </span>
-                  </div>
-
-                  <h3 className="mt-3 font-display text-xl font-bold text-white transition-colors group-hover:text-[#ffae66]">
-                    {project.title}
-                  </h3>
-                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-text-secondary">
-                    {project.description}
-                  </p>
-
-                  {/* Metrics strip if available */}
-                  {project.metrics && (
-                    <div className="mt-4 flex flex-wrap gap-2">
-                      {project.metrics.map((m) => (
-                        <span
-                          key={m.label}
-                          className="rounded-lg border border-accent/25 bg-accent/10 px-2.5 py-1 font-mono text-[10px] text-[#ffd4ad]"
-                        >
-                          {m.value} {m.label}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-
-                  {/* Tech pills */}
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {project.technologies.slice(0, 4).map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-md border border-white/10 bg-bg-primary px-2 py-0.5 font-mono text-[10px] text-text-secondary"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Footer Actions */}
-                  <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedProject(project)}
-                      className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold tracking-wider text-white uppercase transition-colors hover:text-accent"
-                    >
-                      <span>Details</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" />
-                    </button>
-
-                    {project.githubUrl ? (
-                      <a
-                        href={project.githubUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold tracking-wider text-accent uppercase transition-colors hover:text-white"
-                      >
-                        <Github className="h-3.5 w-3.5" />
-                        <span>Code →</span>
-                      </a>
-                    ) : (
-                      <span className="font-mono text-[10px] text-white/40 uppercase">
-                        Resume Project
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </motion.article>
-            )
-          })}
+                <ProjectCard
+                  project={project}
+                  displayIndex={index}
+                  onOpenDetails={setSelectedProject}
+                />
+              </motion.div>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Project Detail Modal */}
       <AnimatePresence>

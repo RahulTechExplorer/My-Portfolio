@@ -134,11 +134,70 @@ function isPdfPath(path?: string): boolean {
   return Boolean(path && path.toLowerCase().split('?')[0].endsWith('.pdf'))
 }
 
+interface InkOrigin {
+  x: number
+  y: number
+}
+
+const EASE_INK_IN = [0.16, 1, 0.3, 1] as const
+const EASE_INK_OUT = [0.4, 0, 0.2, 1] as const
+
+const inkRevealVariants = {
+  initial: (origin: InkOrigin) => ({
+    clipPath: `circle(0% at ${origin.x}% ${origin.y}%)`,
+    opacity: 0.92,
+  }),
+  animate: (origin: InkOrigin) => ({
+    clipPath: `circle(155% at ${origin.x}% ${origin.y}%)`,
+    opacity: 1,
+    transition: {
+      clipPath: { duration: 0.64, ease: EASE_INK_IN },
+      opacity: { duration: 0.18, ease: 'easeOut' as const },
+    },
+  }),
+  exit: (origin: InkOrigin) => ({
+    clipPath: `circle(0% at ${origin.x}% ${origin.y}%)`,
+    opacity: 0.85,
+    transition: {
+      clipPath: { duration: 0.44, ease: EASE_INK_OUT },
+      opacity: { duration: 0.38, delay: 0.08, ease: 'easeIn' as const },
+    },
+  }),
+}
+
+function getRelativeOrigin(e: React.MouseEvent<HTMLElement>): InkOrigin {
+  const rect = e.currentTarget.getBoundingClientRect()
+  if (rect.width === 0 || rect.height === 0) return { x: 50, y: 50 }
+  const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100))
+  const y = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100))
+  return { x, y }
+}
+
 export const Certifications: React.FC = () => {
   const shouldReduceMotion = useReducedMotion()
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
   const [direction, setDirection] = useState(1)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const [inkOrigins, setInkOrigins] = useState<Record<string, InkOrigin>>({})
+
+  const handleInkEnter = useCallback((certId: string, e: React.MouseEvent<HTMLElement>) => {
+    const origin = getRelativeOrigin(e)
+    setInkOrigins((prev) => ({ ...prev, [certId]: origin }))
+    setHoveredId(certId)
+  }, [])
+
+  const handleInkLeave = useCallback((certId: string, e: React.MouseEvent<HTMLElement>) => {
+    const origin = getRelativeOrigin(e)
+    setInkOrigins((prev) => ({ ...prev, [certId]: origin }))
+    setHoveredId((cur) => (cur === certId ? null : cur))
+  }, [])
+
+  // Clear hover state if the browser window loses focus so cards always reset cleanly
+  useEffect(() => {
+    const resetHover = () => setHoveredId(null)
+    window.addEventListener('blur', resetHover)
+    return () => window.removeEventListener('blur', resetHover)
+  }, [])
 
   const selectedCert =
     selectedIndex !== null ? CERTIFICATIONS[selectedIndex] : null
@@ -194,6 +253,33 @@ export const Certifications: React.FC = () => {
 
   return (
     <section id="certifications" className="relative bg-[#07080b] py-14 sm:py-16 lg:py-20">
+      {/* Shared organic fractal-noise filter powering the liquid ink blot edges */}
+      <svg
+        width="0"
+        height="0"
+        aria-hidden="true"
+        className="pointer-events-none fixed overflow-hidden"
+      >
+        <defs>
+          <filter id="cert-ink-edge" x="-40%" y="-40%" width="180%" height="180%">
+            <feTurbulence
+              type="fractalNoise"
+              baseFrequency="0.032"
+              numOctaves="3"
+              seed="7"
+              result="noise"
+            />
+            <feDisplacementMap
+              in="SourceGraphic"
+              in2="noise"
+              scale="28"
+              xChannelSelector="R"
+              yChannelSelector="G"
+            />
+          </filter>
+        </defs>
+      </svg>
+
       <div className="section-divider mx-auto mb-12 max-w-6xl opacity-65" />
 
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -221,6 +307,7 @@ export const Certifications: React.FC = () => {
             const meta = DOMAIN_META[cert.domain]
             const Icon = meta.Icon
             const isHovered = hoveredId === cert.id
+            const origin = inkOrigins[cert.id] ?? { x: 50, y: 50 }
             const hasImagePreview =
               Boolean(cert.certificateImage) && !isPdfPath(cert.certificateImage)
 
@@ -237,9 +324,15 @@ export const Certifications: React.FC = () => {
                   delay: shouldReduceMotion ? 0 : (index % 4) * 0.05,
                   ease: EASE_PREMIUM,
                 }}
-                onMouseEnter={() => setHoveredId(cert.id)}
-                onMouseLeave={() => setHoveredId((cur) => (cur === cert.id ? null : cur))}
-                onFocus={() => setHoveredId(cert.id)}
+                onMouseEnter={(e) => handleInkEnter(cert.id, e)}
+                onMouseLeave={(e) => handleInkLeave(cert.id, e)}
+                onFocus={() => {
+                  setInkOrigins((prev) => ({
+                    ...prev,
+                    [cert.id]: { x: 50, y: 50 },
+                  }))
+                  setHoveredId(cert.id)
+                }}
                 onBlur={() => setHoveredId((cur) => (cur === cert.id ? null : cur))}
                 onClick={() => openCertificate(index)}
                 onKeyDown={(e) => {
@@ -294,84 +387,149 @@ export const Certifications: React.FC = () => {
                   </p>
                 </div>
 
-                {/* In-box Certificate View revealed smoothly on hover */}
-                <AnimatePresence>
+                {/* Liquid Ink Reveal Overlay originating from cursor entry/exit point */}
+                <AnimatePresence custom={origin}>
                   {isHovered && (
-                    <motion.div
-                      initial={
-                        shouldReduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.94 }
-                      }
-                      animate={{ opacity: 1, scale: 1 }}
-                      exit={
-                        shouldReduceMotion
-                          ? { opacity: 0 }
-                          : { opacity: 0, scale: 0.96 }
-                      }
-                      transition={{
-                        duration: shouldReduceMotion ? 0.14 : 0.28,
-                        ease: EASE_PREMIUM,
-                      }}
-                      className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-hidden rounded-2xl bg-[#090c12] p-2.5"
-                    >
-                      {/* Subtle sheen sweep */}
+                    <>
+                      {/* Organic displaced ink splash blotch expanding slightly ahead of the certificate */}
                       {!shouldReduceMotion && (
                         <motion.div
+                          key={`ink-blot-${cert.id}`}
                           aria-hidden="true"
-                          initial={{ x: '-140%' }}
-                          animate={{ x: '220%' }}
-                          transition={{ duration: 0.72, ease: EASE_PREMIUM }}
-                          className="absolute inset-y-0 left-0 z-10 w-1/2 -skew-x-18 bg-linear-to-r from-transparent via-white/12 to-transparent"
-                        />
-                      )}
-
-                      {hasImagePreview ? (
-                        <div
-                          className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border bg-bg-primary p-1.5 ${meta.frameBorder}`}
+                          initial={{ opacity: 0.92 }}
+                          animate={{ opacity: 0.95 }}
+                          exit={{ opacity: 0 }}
+                          transition={{ duration: 0.4, ease: EASE_INK_OUT }}
+                          className="pointer-events-none absolute inset-0 z-15 overflow-hidden rounded-2xl"
+                          style={{ filter: 'url(#cert-ink-edge)' }}
                         >
-                          <img
-                            src={cert.certificateImage}
-                            alt={`${cert.title} certificate`}
-                            className="h-full w-full rounded-lg object-contain"
-                          />
-                        </div>
-                      ) : (
-                        <div
-                          className={`relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl border bg-[linear-gradient(155deg,#111621_0%,#090c12_55%,#0f141e_100%)] p-4 text-center ${meta.frameBorder}`}
-                        >
-                          <div
-                            aria-hidden="true"
-                            className="pointer-events-none absolute inset-0 opacity-65"
+                          {/* Primary liquid ink pool */}
+                          <motion.span
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 3.4 }}
+                            exit={{ scale: 0 }}
+                            transition={{ duration: 0.62, ease: EASE_INK_IN }}
+                            className="absolute h-44 w-44 -translate-x-1/2 -translate-y-1/2 rounded-full"
                             style={{
-                              background: `radial-gradient(ellipse at 50% 25%, ${meta.glowColor}, transparent 70%)`,
+                              left: `${origin.x}%`,
+                              top: `${origin.y}%`,
+                              background: `radial-gradient(circle, #090c12 52%, ${meta.glowColor} 88%, transparent 100%)`,
                             }}
                           />
-                          <span className={`absolute top-2 left-2 h-3 w-3 border-t border-l ${meta.cornerColor}`} />
-                          <span className={`absolute top-2 right-2 h-3 w-3 border-t border-r ${meta.cornerColor}`} />
-                          <span className={`absolute bottom-2 left-2 h-3 w-3 border-b border-l ${meta.cornerColor}`} />
-                          <span className={`absolute right-2 bottom-2 h-3 w-3 border-r border-b ${meta.cornerColor}`} />
-
-                          <div
-                            className={`relative z-10 mb-2 flex h-10 w-10 items-center justify-center rounded-full border ${meta.bg} ${meta.color}`}
-                          >
-                            <Award className="h-5 w-5" />
-                          </div>
-                          <span className="relative z-10 font-mono text-[8px] tracking-[0.24em] text-white/55 uppercase">
-                            Certificate
-                          </span>
-                          <p className="orange-text-gradient relative z-10 mt-1 font-display text-sm font-bold">
-                            {PERSONAL_INFO.fullName}
-                          </p>
-                          <p className="relative z-10 mt-1.5 line-clamp-2 text-xs leading-snug font-semibold text-white">
-                            {cert.title}
-                          </p>
-                          <span className={`relative z-10 mt-2 text-[10px] font-medium ${meta.color}`}>
-                            {cert.issuer}
-                          </span>
-                        </div>
+                          {/* Offset satellite ink droplet 1 */}
+                          <motion.span
+                            initial={{ scale: 0, opacity: 0.9 }}
+                            animate={{ scale: 2.35, opacity: 0.7 }}
+                            exit={{ scale: 0, opacity: 0 }}
+                            transition={{ duration: 0.56, delay: 0.04, ease: EASE_INK_IN }}
+                            className="absolute h-28 w-28 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                            style={{
+                              left: `${Math.max(8, Math.min(92, origin.x - 14))}%`,
+                              top: `${Math.max(8, Math.min(92, origin.y - 12))}%`,
+                              background: `radial-gradient(circle, ${meta.glowColor} 40%, #090c12 75%, transparent 100%)`,
+                            }}
+                          />
+                          {/* Offset satellite ink droplet 2 */}
+                          <motion.span
+                            initial={{ scale: 0, opacity: 0.85 }}
+                            animate={{ scale: 2.1, opacity: 0.65 }}
+                            exit={{ scale: 0, opacity: 0 }}
+                            transition={{ duration: 0.54, delay: 0.07, ease: EASE_INK_IN }}
+                            className="absolute h-24 w-24 -translate-x-1/2 -translate-y-1/2 rounded-full"
+                            style={{
+                              left: `${Math.max(8, Math.min(92, origin.x + 16))}%`,
+                              top: `${Math.max(8, Math.min(92, origin.y + 14))}%`,
+                              background: `radial-gradient(circle, #090c12 48%, ${meta.glowColor} 82%, transparent 100%)`,
+                            }}
+                          />
+                        </motion.div>
                       )}
-                    </motion.div>
+
+                      {/* Crisp un-distorted Certificate Layer revealed by expanding ink clip-path */}
+                      <motion.div
+                        key={`ink-cert-${cert.id}`}
+                        custom={origin}
+                        variants={shouldReduceMotion ? undefined : inkRevealVariants}
+                        initial={shouldReduceMotion ? { opacity: 0 } : 'initial'}
+                        animate={shouldReduceMotion ? { opacity: 1 } : 'animate'}
+                        exit={shouldReduceMotion ? { opacity: 0 } : 'exit'}
+                        transition={
+                          shouldReduceMotion ? { duration: 0.16 } : undefined
+                        }
+                        className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-hidden rounded-2xl bg-[#090c12] p-2.5 will-change-[clip-path,opacity]"
+                      >
+                        {/* Subtle domain-tinted leading ring pulse as ink spreads */}
+                        {!shouldReduceMotion && (
+                          <motion.div
+                            aria-hidden="true"
+                            initial={{ scale: 0.15, opacity: 0.85 }}
+                            animate={{ scale: 3.1, opacity: 0 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.68, ease: EASE_INK_IN }}
+                            className="pointer-events-none absolute h-32 w-32 -translate-x-1/2 -translate-y-1/2 rounded-full border-2"
+                            style={{
+                              left: `${origin.x}%`,
+                              top: `${origin.y}%`,
+                              borderColor: meta.glowColor.replace(/[\d.]+\)$/, '0.75)'),
+                            }}
+                          />
+                        )}
+
+                        {hasImagePreview ? (
+                          <motion.div
+                            initial={shouldReduceMotion ? undefined : { scale: 1.07 }}
+                            animate={shouldReduceMotion ? undefined : { scale: 1 }}
+                            exit={shouldReduceMotion ? undefined : { scale: 1.04 }}
+                            transition={{ duration: 0.6, ease: EASE_INK_IN }}
+                            className={`relative flex h-full w-full items-center justify-center overflow-hidden rounded-xl border bg-bg-primary p-1.5 ${meta.frameBorder}`}
+                          >
+                            <img
+                              src={cert.certificateImage}
+                              alt={`${cert.title} certificate`}
+                              className="h-full w-full rounded-lg object-contain"
+                            />
+                          </motion.div>
+                        ) : (
+                          <motion.div
+                            initial={shouldReduceMotion ? undefined : { scale: 1.06 }}
+                            animate={shouldReduceMotion ? undefined : { scale: 1 }}
+                            exit={shouldReduceMotion ? undefined : { scale: 1.04 }}
+                            transition={{ duration: 0.6, ease: EASE_INK_IN }}
+                            className={`relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl border bg-[linear-gradient(155deg,#111621_0%,#090c12_55%,#0f141e_100%)] p-4 text-center ${meta.frameBorder}`}
+                          >
+                            <div
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 opacity-65"
+                              style={{
+                                background: `radial-gradient(ellipse at 50% 25%, ${meta.glowColor}, transparent 70%)`,
+                              }}
+                            />
+                            <span className={`absolute top-2 left-2 h-3 w-3 border-t border-l ${meta.cornerColor}`} />
+                            <span className={`absolute top-2 right-2 h-3 w-3 border-t border-r ${meta.cornerColor}`} />
+                            <span className={`absolute bottom-2 left-2 h-3 w-3 border-b border-l ${meta.cornerColor}`} />
+                            <span className={`absolute right-2 bottom-2 h-3 w-3 border-r border-b ${meta.cornerColor}`} />
+
+                            <div
+                              className={`relative z-10 mb-2 flex h-10 w-10 items-center justify-center rounded-full border ${meta.bg} ${meta.color}`}
+                            >
+                              <Award className="h-5 w-5" />
+                            </div>
+                            <span className="relative z-10 font-mono text-[8px] tracking-[0.24em] text-white/55 uppercase">
+                              Certificate
+                            </span>
+                            <p className="orange-text-gradient relative z-10 mt-1 font-display text-sm font-bold">
+                              {PERSONAL_INFO.fullName}
+                            </p>
+                            <p className="relative z-10 mt-1.5 line-clamp-2 text-xs leading-snug font-semibold text-white">
+                              {cert.title}
+                            </p>
+                            <span className={`relative z-10 mt-2 text-[10px] font-medium ${meta.color}`}>
+                              {cert.issuer}
+                            </span>
+                          </motion.div>
+                        )}
+                      </motion.div>
+                    </>
                   )}
                 </AnimatePresence>
               </motion.article>
