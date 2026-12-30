@@ -40,10 +40,10 @@
     border-radius: 6px;
   }
 
-  /* Sleek minimal scrollbar */
+  /* Sleek minimal scrollbar (hidden on tablet/desktop where LiquidScrollBar renders) */
   ::-webkit-scrollbar {
-    width: 7px;
-    height: 7px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
     background: #050608;
@@ -54,6 +54,20 @@
   }
   ::-webkit-scrollbar-thumb:hover {
     background: rgba(245, 130, 32, 0.8);
+  }
+
+  @media (min-width: 768px) {
+    html,
+    body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
   }
 }
 

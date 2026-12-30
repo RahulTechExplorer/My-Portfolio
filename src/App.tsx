@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type Lenis from 'lenis'
-import { initSmoothScroll, ScrollTrigger } from './animations/gsapConfig'
+import { initSmoothScroll, prefersReducedMotion, ScrollTrigger } from './animations/gsapConfig'
 import { About } from './components/About'
 import { Achievements } from './components/Achievements'
 import { BackToTop } from './components/BackToTop'
@@ -10,6 +10,7 @@ import { Contact } from './components/Contact'
 import { Experience } from './components/Experience'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
+import { LiquidScrollBar } from './components/LiquidScrollBar'
 import { Navbar } from './components/Navbar'
 import { Preloader } from './components/Preloader'
 import { Projects } from './components/Projects'
@@ -18,11 +19,17 @@ import { Skills } from './components/Skills'
 
 export default function App() {
   const lenisRef = useRef<Lenis | null>(null)
+  const preloaderDoneRef = useRef(prefersReducedMotion())
   const [resumeOpen, setResumeOpen] = useState(false)
 
   useEffect(() => {
     const { lenis, destroy } = initSmoothScroll()
     lenisRef.current = lenis
+
+    // Keep Lenis paused while the preloader is active so scrolling is completely blocked
+    if (!preloaderDoneRef.current) {
+      lenis?.stop()
+    }
 
     const onResize = () => {
       ScrollTrigger.refresh()
@@ -46,15 +53,43 @@ export default function App() {
   }, [])
 
   const handleBackToTop = useCallback(() => {
+    const startY = window.scrollY
+    const duration = Math.min(2.8, Math.max(1.85, startY / 2600))
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { duration: 1.0 })
+      lenisRef.current.scrollTo(0, {
+        duration,
+        easing: (t) => 1 - Math.pow(1 - t, 4),
+      })
     } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' })
+      const startTime = performance.now()
+      const ms = duration * 1000
+      const step = (now: number) => {
+        const t = Math.min(1, (now - startTime) / ms)
+        const eased = 1 - Math.pow(1 - t, 4)
+        window.scrollTo(0, startY * (1 - eased))
+        if (t < 1) requestAnimationFrame(step)
+      }
+      requestAnimationFrame(step)
+    }
+  }, [])
+
+  const handleSeekScroll = useCallback((progress: number) => {
+    const maxScroll = Math.max(
+      0,
+      document.documentElement.scrollHeight - window.innerHeight
+    )
+    const target = progress * maxScroll
+    if (lenisRef.current) {
+      lenisRef.current.scrollTo(target, { immediate: true })
+    } else {
+      window.scrollTo({ top: target, behavior: 'auto' })
     }
   }, [])
 
   const handlePreloaderComplete = useCallback(() => {
-    // Re-measure ScrollTrigger positions once preloader clears
+    preloaderDoneRef.current = true
+    lenisRef.current?.start()
+    // Re-measure ScrollTrigger positions once preloader clears and scroll unlocks
     requestAnimationFrame(() => {
       ScrollTrigger.refresh()
     })
@@ -93,6 +128,7 @@ export default function App() {
       </main>
 
       <Footer onNavigate={handleNavigate} />
+      <LiquidScrollBar onSeekProgress={handleSeekScroll} />
       <BackToTop onClick={handleBackToTop} />
       <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
     </div>
