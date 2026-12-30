@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
-import { FileText, X } from 'lucide-react'
+import { FileText, X, ZoomIn, ZoomOut } from 'lucide-react'
 import { EASE_PREMIUM } from '../animations/motionVariants'
 import { PERSONAL_INFO } from '../data/personal'
 
@@ -10,22 +10,25 @@ interface ResumeModalProps {
 }
 
 /**
- * Animated obsidian glass modal displaying Rahul Kumar's actual original resume PDF
- * with a 3D perspective unfold, ambient glow bloom, accent sweep, staggered header
- * choreography, and a top-down curtain reveal over the embedded document.
+ * Animated obsidian glass modal displaying Rahul Kumar's resume as a crisp,
+ * high-resolution view-only image so it opens directly inside every browser
+ * and mobile device (iOS Safari, Android Chrome, WebViews) without ever
+ * triggering a PDF download.
  */
 export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => {
   const shouldReduceMotion = useReducedMotion()
-  const [iframeLoaded, setIframeLoaded] = useState(false)
+  const [imageLoaded, setImageLoaded] = useState(false)
   const [minDelayDone, setMinDelayDone] = useState(false)
   const [revealStarted, setRevealStarted] = useState(false)
+  const [zoom, setZoom] = useState(1)
 
-  // Reset reveal state on close and time the reveal choreography on open
+  // Reset reveal state and zoom on close; time the reveal choreography on open
   useEffect(() => {
     if (!isOpen) {
-      setIframeLoaded(false)
+      setImageLoaded(false)
       setMinDelayDone(false)
       setRevealStarted(false)
+      setZoom(1)
       return
     }
 
@@ -40,7 +43,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
       setMinDelayDone(true)
     }, 320)
 
-    // Safety fallback in case a browser PDF viewer delays/skips iframe onLoad
+    // Safety fallback so the viewer never stays covered
     const fallbackTimer = window.setTimeout(() => {
       setRevealStarted(true)
     }, 1250)
@@ -52,10 +55,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
   }, [isOpen, shouldReduceMotion])
 
   useEffect(() => {
-    if (isOpen && iframeLoaded && minDelayDone) {
+    if (isOpen && imageLoaded && minDelayDone) {
       setRevealStarted(true)
     }
-  }, [isOpen, iframeLoaded, minDelayDone])
+  }, [isOpen, imageLoaded, minDelayDone])
 
   // Lock page scroll and listen for Escape key while open
   useEffect(() => {
@@ -84,7 +87,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
           exit={{ opacity: 0 }}
           transition={{ duration: shouldReduceMotion ? 0.15 : 0.28, ease: 'easeOut' }}
           onClick={onClose}
-          className="fixed inset-0 z-95 flex items-center justify-center bg-black/82 p-3 backdrop-blur-md sm:p-6"
+          className="fixed inset-0 z-[95] flex h-[100dvh] w-full items-center justify-center bg-black/84 px-[max(0.625rem,env(safe-area-inset-left))] pt-[max(0.625rem,env(safe-area-inset-top))] pr-[max(0.625rem,env(safe-area-inset-right))] pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:p-5 lg:p-6"
           style={{ perspective: 1400 }}
           role="dialog"
           aria-modal="true"
@@ -99,7 +102,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.85 }}
               transition={{ duration: 0.65, ease: EASE_PREMIUM }}
-              className="pointer-events-none fixed h-[78svh] w-[92vw] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,130,32,0.2)_0%,rgba(245,130,32,0.06)_42%,transparent_72%)] blur-2xl"
+              className="pointer-events-none fixed h-[78dvh] w-[92vw] max-w-5xl rounded-full bg-[radial-gradient(ellipse_at_center,rgba(245,130,32,0.2)_0%,rgba(245,130,32,0.06)_42%,transparent_72%)] blur-2xl"
             />
           )}
 
@@ -126,7 +129,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
             }}
             style={{ transformOrigin: '50% 60%', transformStyle: 'preserve-3d' }}
             onClick={(e) => e.stopPropagation()}
-            className="relative flex h-[90svh] w-full max-w-5xl flex-col overflow-hidden rounded-3xl border border-white/15 bg-bg-secondary shadow-[0_36px_100px_-20px_rgba(0,0,0,0.92),0_0_0_1px_rgba(245,130,32,0.12)]"
+            className="relative flex max-h-[92dvh] w-full max-w-4xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-bg-secondary shadow-[0_36px_100px_-20px_rgba(0,0,0,0.92),0_0_0_1px_rgba(245,130,32,0.12)] sm:rounded-3xl lg:h-[90dvh]"
           >
             {/* One-shot diagonal glass sheen sweep on open */}
             {!shouldReduceMotion && (
@@ -155,12 +158,12 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                 ease: EASE_PREMIUM,
               }}
               style={{ transformOrigin: '50% 50%' }}
-              className="pointer-events-none h-0.5 w-full bg-linear-to-r from-transparent via-accent to-transparent"
+              className="pointer-events-none h-0.5 w-full shrink-0 bg-linear-to-r from-transparent via-accent to-transparent"
             />
 
             {/* Header Bar with staggered reveal */}
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 bg-bg-primary/90 px-4 py-3.5 sm:px-6">
-              <div className="flex min-w-0 items-center gap-3">
+            <div className="flex shrink-0 items-center justify-between gap-2 border-b border-white/10 bg-bg-primary/90 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3.5">
+              <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
                 <motion.div
                   initial={
                     shouldReduceMotion
@@ -173,9 +176,9 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                       ? { duration: 0.1 }
                       : { type: 'spring', stiffness: 380, damping: 22, delay: 0.14 }
                   }
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-accent/35 bg-accent/12 text-accent shadow-[0_0_20px_-6px_rgba(245,130,32,0.5)]"
+                  className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-accent/35 bg-accent/12 text-accent shadow-[0_0_20px_-6px_rgba(245,130,32,0.5)] min-[380px]:flex sm:h-10 sm:w-10"
                 >
-                  <FileText className="h-5 w-5" />
+                  <FileText className="h-4 w-4 sm:h-5 sm:w-5" />
                 </motion.div>
                 <div className="min-w-0">
                   <motion.h2
@@ -187,9 +190,10 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                       delay: shouldReduceMotion ? 0 : 0.18,
                       ease: EASE_PREMIUM,
                     }}
-                    className="truncate font-display text-sm font-bold text-white sm:text-base"
+                    className="truncate font-display text-[13px] font-bold text-white sm:text-base"
                   >
-                    {PERSONAL_INFO.fullName} — Resume
+                    {PERSONAL_INFO.fullName}
+                    <span className="hidden min-[400px]:inline"> — Resume</span>
                   </motion.h2>
                   <motion.p
                     initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 8 }}
@@ -199,48 +203,89 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                       delay: shouldReduceMotion ? 0 : 0.24,
                       ease: EASE_PREMIUM,
                     }}
-                    className="truncate font-mono text-[10px] tracking-wider text-text-secondary uppercase sm:text-[11px]"
+                    className="truncate font-mono text-[9px] tracking-wider text-text-secondary uppercase sm:text-[11px]"
                   >
-                    Original PDF Document · Press Esc to close
+                    Resume · View Only
+                    <span className="hidden sm:inline"> · Press Esc to close</span>
                   </motion.p>
                 </div>
               </div>
 
-              {/* Close Action */}
-              <motion.button
-                type="button"
-                onClick={onClose}
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: 14 }}
-                animate={{ opacity: 1, x: 0 }}
-                whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
-                whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
-                transition={{
-                  duration: shouldReduceMotion ? 0.1 : 0.34,
-                  delay: shouldReduceMotion ? 0 : 0.22,
-                  ease: EASE_PREMIUM,
-                }}
-                aria-label="Close resume viewer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/6 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-accent hover:bg-accent hover:text-bg-primary"
-              >
-                <X className="h-4 w-4" />
-                <span>Close</span>
-              </motion.button>
+              {/* Zoom + Close Controls (no download action) */}
+              <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.max(1, Number((z - 0.5).toFixed(1))))}
+                  disabled={zoom <= 1}
+                  aria-label="Zoom out resume"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/6 text-white transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-35 sm:h-9 sm:w-9"
+                >
+                  <ZoomOut className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoom(1)}
+                  title="Reset zoom"
+                  aria-label={`Zoom level ${Math.round(zoom * 100)} percent, click to reset`}
+                  className="hidden min-w-[46px] rounded-full border border-white/10 bg-white/4 px-2 py-1 text-center font-mono text-[10px] text-white/80 transition-colors hover:border-accent/50 hover:text-white sm:inline-block"
+                >
+                  {Math.round(zoom * 100)}%
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setZoom((z) => Math.min(2.5, Number((z + 0.5).toFixed(1))))}
+                  disabled={zoom >= 2.5}
+                  aria-label="Zoom in resume"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/6 text-white transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-35 sm:h-9 sm:w-9"
+                >
+                  <ZoomIn className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                </button>
+                <motion.button
+                  type="button"
+                  onClick={onClose}
+                  initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, x: 14 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  whileHover={shouldReduceMotion ? undefined : { scale: 1.04 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0.1 : 0.34,
+                    delay: shouldReduceMotion ? 0 : 0.22,
+                    ease: EASE_PREMIUM,
+                  }}
+                  aria-label="Close resume viewer"
+                  className="ml-0.5 inline-flex h-8 items-center justify-center gap-1.5 rounded-full border border-white/20 bg-white/6 px-2.5 text-xs font-semibold text-white transition-colors hover:border-accent hover:bg-accent hover:text-bg-primary sm:h-9 sm:px-3.5"
+                >
+                  <X className="h-4 w-4" />
+                  <span className="hidden sm:inline">Close</span>
+                </motion.button>
+              </div>
             </div>
 
-            {/* Embedded Actual PDF Viewer with smooth curtain reveal */}
-            <div className="relative flex-1 overflow-hidden bg-bg-primary">
+            {/* Universal View-Only Resume Canvas (content-hugging on phones/tablets, full-height scrollable on desktop) */}
+            <div className="relative flex min-h-0 min-w-0 flex-1 overflow-hidden bg-[#0c0f15]">
               <motion.div
                 initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
                 animate={{ opacity: revealStarted ? 1 : 0.35 }}
                 transition={{ duration: shouldReduceMotion ? 0.12 : 0.4, ease: EASE_PREMIUM }}
-                className="h-full w-full"
+                className="min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain p-2.5 sm:p-5 lg:p-6"
+                style={{ WebkitOverflowScrolling: 'touch', touchAction: 'pan-x pan-y pinch-zoom' }}
+                onContextMenu={(e) => e.preventDefault()}
               >
-                <iframe
-                  src={`${PERSONAL_INFO.resumePath}#view=FitH&toolbar=0&navpanes=0`}
-                  title={`${PERSONAL_INFO.fullName} Resume PDF`}
-                  onLoad={() => setIframeLoaded(true)}
-                  className="h-full w-full border-0 bg-white"
-                />
+                <div
+                  className="mx-auto transition-[width] duration-200 ease-out"
+                  style={{
+                    width: zoom === 1 ? '100%' : `${Math.round(zoom * 100)}%`,
+                    maxWidth: zoom === 1 ? '790px' : 'none',
+                  }}
+                >
+                  <img
+                    src={PERSONAL_INFO.resumeImage}
+                    alt={`${PERSONAL_INFO.fullName} Resume`}
+                    onLoad={() => setImageLoaded(true)}
+                    draggable={false}
+                    className="block h-auto w-full rounded-lg bg-white shadow-[0_24px_60px_-16px_rgba(0,0,0,0.85)] select-none"
+                  />
+                </div>
               </motion.div>
 
               {/* Obsidian curtain + skeleton preview that wipes downward once ready */}

@@ -19,6 +19,7 @@ export const PERSONAL_INFO = {
   github: 'https://github.com/RahulTechExplorer',
   location: 'Hyderabad, India',
   resumePath: '/resume/Rahul-Kumar-Resume.pdf',
+  resumeImage: '/resume/Rahul-Kumar-Resume.png',
   resumeFileName: 'Rahul_Kumar_Resume.pdf',
   profileImage: '/images/rahul-profile.png',
   profileCutout: '/images/rahul-cutout.png',

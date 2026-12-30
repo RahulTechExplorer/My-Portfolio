@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import {
   Award,
@@ -145,27 +145,34 @@ const EASE_INK_OUT = [0.4, 0, 0.2, 1] as const
 const inkRevealVariants = {
   initial: (origin: InkOrigin) => ({
     clipPath: `circle(0% at ${origin.x}% ${origin.y}%)`,
+    WebkitClipPath: `circle(0% at ${origin.x}% ${origin.y}%)`,
     opacity: 0.92,
   }),
   animate: (origin: InkOrigin) => ({
     clipPath: `circle(155% at ${origin.x}% ${origin.y}%)`,
+    WebkitClipPath: `circle(155% at ${origin.x}% ${origin.y}%)`,
     opacity: 1,
     transition: {
       clipPath: { duration: 0.64, ease: EASE_INK_IN },
+      WebkitClipPath: { duration: 0.64, ease: EASE_INK_IN },
       opacity: { duration: 0.18, ease: 'easeOut' as const },
     },
   }),
   exit: (origin: InkOrigin) => ({
     clipPath: `circle(0% at ${origin.x}% ${origin.y}%)`,
+    WebkitClipPath: `circle(0% at ${origin.x}% ${origin.y}%)`,
     opacity: 0.85,
     transition: {
       clipPath: { duration: 0.44, ease: EASE_INK_OUT },
+      WebkitClipPath: { duration: 0.44, ease: EASE_INK_OUT },
       opacity: { duration: 0.38, delay: 0.08, ease: 'easeIn' as const },
     },
   }),
 }
 
-function getRelativeOrigin(e: React.MouseEvent<HTMLElement>): InkOrigin {
+function getRelativeOrigin(
+  e: React.MouseEvent<HTMLElement> | React.PointerEvent<HTMLElement>
+): InkOrigin {
   const rect = e.currentTarget.getBoundingClientRect()
   if (rect.width === 0 || rect.height === 0) return { x: 50, y: 50 }
   const x = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100))
@@ -178,25 +185,49 @@ export const Certifications: React.FC = () => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null)
   const [direction, setDirection] = useState(1)
   const [hoveredId, setHoveredId] = useState<string | null>(null)
+  const [touchRevealedId, setTouchRevealedId] = useState<string | null>(null)
   const [inkOrigins, setInkOrigins] = useState<Record<string, InkOrigin>>({})
+  const lastPointerTypeRef = useRef<string>('mouse')
 
-  const handleInkEnter = useCallback((certId: string, e: React.MouseEvent<HTMLElement>) => {
-    const origin = getRelativeOrigin(e)
-    setInkOrigins((prev) => ({ ...prev, [certId]: origin }))
-    setHoveredId(certId)
-  }, [])
+  const handleInkEnter = useCallback(
+    (certId: string, e: React.PointerEvent<HTMLElement>) => {
+      lastPointerTypeRef.current = e.pointerType
+      if (e.pointerType !== 'mouse') return
+      const origin = getRelativeOrigin(e)
+      setInkOrigins((prev) => ({ ...prev, [certId]: origin }))
+      setHoveredId(certId)
+    },
+    []
+  )
 
-  const handleInkLeave = useCallback((certId: string, e: React.MouseEvent<HTMLElement>) => {
-    const origin = getRelativeOrigin(e)
-    setInkOrigins((prev) => ({ ...prev, [certId]: origin }))
-    setHoveredId((cur) => (cur === certId ? null : cur))
-  }, [])
+  const handleInkLeave = useCallback(
+    (certId: string, e: React.PointerEvent<HTMLElement>) => {
+      if (e.pointerType !== 'mouse') return
+      const origin = getRelativeOrigin(e)
+      setInkOrigins((prev) => ({ ...prev, [certId]: origin }))
+      setHoveredId((cur) => (cur === certId ? null : cur))
+    },
+    []
+  )
 
-  // Clear hover state if the browser window loses focus so cards always reset cleanly
+  // Clear hover/touch ink state on window blur or tapping outside any certificate card
   useEffect(() => {
-    const resetHover = () => setHoveredId(null)
+    const resetHover = () => {
+      setHoveredId(null)
+      setTouchRevealedId(null)
+    }
+    const handleOutsidePointerDown = (e: PointerEvent) => {
+      const target = e.target as HTMLElement | null
+      if (!target?.closest('[data-cert-card]')) {
+        setTouchRevealedId(null)
+      }
+    }
     window.addEventListener('blur', resetHover)
-    return () => window.removeEventListener('blur', resetHover)
+    document.addEventListener('pointerdown', handleOutsidePointerDown)
+    return () => {
+      window.removeEventListener('blur', resetHover)
+      document.removeEventListener('pointerdown', handleOutsidePointerDown)
+    }
   }, [])
 
   const selectedCert =
@@ -258,7 +289,7 @@ export const Certifications: React.FC = () => {
         width="0"
         height="0"
         aria-hidden="true"
-        className="pointer-events-none fixed overflow-hidden"
+        className="pointer-events-none absolute h-0 w-0 overflow-hidden"
       >
         <defs>
           <filter id="cert-ink-edge" x="-40%" y="-40%" width="180%" height="180%">
@@ -306,7 +337,7 @@ export const Certifications: React.FC = () => {
           {CERTIFICATIONS.map((cert, index) => {
             const meta = DOMAIN_META[cert.domain]
             const Icon = meta.Icon
-            const isHovered = hoveredId === cert.id
+            const isHovered = hoveredId === cert.id || touchRevealedId === cert.id
             const origin = inkOrigins[cert.id] ?? { x: 50, y: 50 }
             const hasImagePreview =
               Boolean(cert.certificateImage) && !isPdfPath(cert.certificateImage)
@@ -314,6 +345,7 @@ export const Certifications: React.FC = () => {
             return (
               <motion.article
                 key={cert.id}
+                data-cert-card
                 initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 'some' }}
@@ -324,9 +356,13 @@ export const Certifications: React.FC = () => {
                   delay: shouldReduceMotion ? 0 : (index % 4) * 0.05,
                   ease: EASE_PREMIUM,
                 }}
-                onMouseEnter={(e) => handleInkEnter(cert.id, e)}
-                onMouseLeave={(e) => handleInkLeave(cert.id, e)}
-                onFocus={() => {
+                onPointerDown={(e) => {
+                  lastPointerTypeRef.current = e.pointerType
+                }}
+                onPointerEnter={(e) => handleInkEnter(cert.id, e)}
+                onPointerLeave={(e) => handleInkLeave(cert.id, e)}
+                onFocus={(e) => {
+                  if (!e.currentTarget.matches(':focus-visible')) return
                   setInkOrigins((prev) => ({
                     ...prev,
                     [cert.id]: { x: 50, y: 50 },
@@ -334,7 +370,19 @@ export const Certifications: React.FC = () => {
                   setHoveredId(cert.id)
                 }}
                 onBlur={() => setHoveredId((cur) => (cur === cert.id ? null : cur))}
-                onClick={() => openCertificate(index)}
+                onClick={(e) => {
+                  const isTouchLike =
+                    lastPointerTypeRef.current === 'touch' ||
+                    lastPointerTypeRef.current === 'pen'
+                  if (isTouchLike && touchRevealedId !== cert.id) {
+                    const tapOrigin = getRelativeOrigin(e)
+                    setInkOrigins((prev) => ({ ...prev, [cert.id]: tapOrigin }))
+                    setTouchRevealedId(cert.id)
+                    return
+                  }
+                  setTouchRevealedId(null)
+                  openCertificate(index)
+                }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' || e.key === ' ') {
                     e.preventDefault()
