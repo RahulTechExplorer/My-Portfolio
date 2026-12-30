@@ -286,7 +286,7 @@ export const Certifications: React.FC = () => {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 'some' }}
           variants={fadeUpVariant}
           className="mx-auto mb-10 max-w-2xl text-center"
         >

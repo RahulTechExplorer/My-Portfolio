@@ -138,6 +138,10 @@ export const Projects: React.FC = () => {
   const hoveredIdxRef = useRef<number | null>(null)
   const modalOpenRef = useRef(false)
   const stageWidthRef = useRef(1200)
+  const touchStartXRef = useRef<number | null>(null)
+  const touchStartYRef = useRef<number | null>(null)
+  const touchStartPosRef = useRef(0)
+  const isHorizontalSwipeRef = useRef<boolean | null>(null)
 
   const filteredProjects = useMemo(() => {
     if (activeFilter === 'all') return PROJECTS
@@ -216,9 +220,10 @@ export const Projects: React.FC = () => {
 
       const normalized = ((scrollPosRef.current % count) + count) % count
       const w = stageWidthRef.current
+      const isTiny = w < 380
       const isMobile = w < 640
       const isTablet = w >= 640 && w < 1024
-      const cardSpacing = isMobile ? 275 : isTablet ? 345 : 410
+      const cardSpacing = isTiny ? 248 : isMobile ? 275 : isTablet ? 345 : 410
       const halfCount = count / 2
 
       for (let i = 0; i < count; i++) {
@@ -286,7 +291,7 @@ export const Projects: React.FC = () => {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 'some' }}
           variants={fadeUpVariant}
           className="mx-auto mb-8 max-w-2xl text-center"
         >
@@ -379,9 +384,44 @@ export const Projects: React.FC = () => {
       {useRotatingLayout ? (
         <div
           ref={stageRef}
-          className="relative mx-auto h-[500px] w-full max-w-[1600px] overflow-hidden sm:h-[540px]"
+          className="relative mx-auto h-[475px] w-full max-w-[1600px] touch-pan-y overflow-hidden sm:h-[525px] lg:h-[540px]"
           style={{ perspective: '1350px', perspectiveOrigin: '50% 48%' }}
           onMouseLeave={() => {
+            hoveredIdxRef.current = null
+          }}
+          onTouchStart={(e) => {
+            const touch = e.touches[0]
+            if (!touch) return
+            touchStartXRef.current = touch.clientX
+            touchStartYRef.current = touch.clientY
+            touchStartPosRef.current = scrollPosRef.current
+            isHorizontalSwipeRef.current = null
+            targetStepRef.current = null
+            hoveredIdxRef.current = 0
+          }}
+          onTouchMove={(e) => {
+            const touch = e.touches[0]
+            if (!touch || touchStartXRef.current === null || touchStartYRef.current === null) return
+            const dx = touch.clientX - touchStartXRef.current
+            const dy = touch.clientY - touchStartYRef.current
+            if (isHorizontalSwipeRef.current === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+              isHorizontalSwipeRef.current = Math.abs(dx) > Math.abs(dy)
+            }
+            if (isHorizontalSwipeRef.current) {
+              const cardSpacing = stageWidthRef.current < 380 ? 248 : 275
+              scrollPosRef.current = touchStartPosRef.current - dx / cardSpacing
+            }
+          }}
+          onTouchEnd={() => {
+            touchStartXRef.current = null
+            touchStartYRef.current = null
+            isHorizontalSwipeRef.current = null
+            hoveredIdxRef.current = null
+          }}
+          onTouchCancel={() => {
+            touchStartXRef.current = null
+            touchStartYRef.current = null
+            isHorizontalSwipeRef.current = null
             hoveredIdxRef.current = null
           }}
         >
@@ -428,7 +468,7 @@ export const Projects: React.FC = () => {
                     hoveredIdxRef.current = null
                   }
                 }}
-                className="absolute top-1/2 left-1/2 h-[440px] w-[285px] will-change-transform sm:h-[470px] sm:w-[345px] lg:w-[385px]"
+                className="absolute top-1/2 left-1/2 h-[435px] w-[262px] will-change-transform min-[390px]:w-[295px] sm:h-[470px] sm:w-[345px] lg:w-[385px]"
                 style={{
                   transformStyle: 'preserve-3d',
                   opacity: 0,

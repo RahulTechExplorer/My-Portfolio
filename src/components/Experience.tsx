@@ -44,7 +44,7 @@ export const Experience: React.FC = () => {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 'some' }}
           variants={fadeUpVariant}
           className="mx-auto mb-12 max-w-2xl text-center"
         >
@@ -84,7 +84,7 @@ export const Experience: React.FC = () => {
                   key={item.id}
                   initial="hidden"
                   whileInView="visible"
-                  viewport={{ once: true, amount: 0.25 }}
+                  viewport={{ once: true, amount: 'some' }}
                   variants={fadeUpVariant}
                   custom={index * 0.6}
                   className="relative grid grid-cols-1 md:grid-cols-2 md:gap-10"
@@ -99,7 +99,7 @@ export const Experience: React.FC = () => {
 
                   {/* Card wrapper positioned alternating on desktop */}
                   <div
-                    className={`pl-11 sm:pl-14 md:pl-0 ${
+                    className={`min-w-0 pl-11 sm:pl-14 md:pl-0 ${
                       isLeft
                         ? 'md:col-start-1 md:pr-8'
                         : 'md:col-start-2 md:pl-8'

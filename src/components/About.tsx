@@ -21,7 +21,7 @@ interface AnimatedCounterProps {
 
 const AnimatedCounter: React.FC<AnimatedCounterProps> = ({ value, suffix }) => {
   const ref = useRef<HTMLSpanElement>(null)
-  const inView = useInView(ref, { once: true, amount: 0.6 })
+  const inView = useInView(ref, { once: true, amount: 'some' })
   const [display, setDisplay] = useState(0)
 
   useEffect(() => {
@@ -77,9 +77,9 @@ export const About: React.FC = () => {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 'some' }}
             variants={fadeUpVariant}
-            className="relative lg:col-span-5"
+            className="relative min-w-0 lg:col-span-5"
           >
             {/* Subtle ambient orange/slate glow behind console */}
             <div
@@ -89,7 +89,7 @@ export const About: React.FC = () => {
 
             <div className="studio-card group relative overflow-hidden rounded-3xl shadow-2xl shadow-black/75 transition-colors duration-300 hover:border-accent/40">
               {/* Top window chrome + interactive tabs */}
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0b0e15] px-4 py-3">
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#0b0e15] px-3 py-2.5 sm:px-4 sm:py-3">
                 <div className="flex items-center gap-1.5" aria-hidden="true">
                   <span className="h-2.5 w-2.5 rounded-full bg-accent" />
                   <span className="h-2.5 w-2.5 rounded-full bg-white/20" />
@@ -99,7 +99,7 @@ export const About: React.FC = () => {
                 <div
                   role="tablist"
                   aria-label="Developer profile console tabs"
-                  className="flex items-center gap-1"
+                  className="no-scrollbar flex max-w-full items-center gap-1 overflow-x-auto"
                 >
                   {CONSOLE_TABS.map((tab) => {
                     const isActive = activeTab === tab.id
@@ -326,10 +326,10 @@ export const About: React.FC = () => {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 'some' }}
             variants={fadeUpVariant}
             custom={1}
-            className="lg:col-span-7"
+            className="min-w-0 lg:col-span-7"
           >
             <span className="inline-flex items-center gap-2 font-mono text-xs font-medium tracking-[0.22em] text-accent uppercase">
               <Sparkles className="h-3.5 w-3.5" />
@@ -362,7 +362,7 @@ export const About: React.FC = () => {
             </div>
 
             {/* Compact Verified Stats */}
-            <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-4">
+            <div className="mt-6 grid grid-cols-3 gap-2 sm:gap-4">
               {PERSONAL_INFO.stats.map((stat) => (
                 <div key={stat.label}>
                   <p className="font-display text-xl font-bold text-white sm:text-3xl">

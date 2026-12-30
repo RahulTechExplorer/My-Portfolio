@@ -3,6 +3,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Lenis from 'lenis'
 
 gsap.registerPlugin(ScrollTrigger)
+// Prevent mobile browser URL-bar show/hide from violently re-measuring pinned sections
+ScrollTrigger.config({ ignoreMobileResize: true })
 
 export { gsap, ScrollTrigger }
 

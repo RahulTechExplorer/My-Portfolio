@@ -65,7 +65,7 @@ export const Contact: React.FC = () => {
         <motion.div
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.25 }}
+          viewport={{ once: true, amount: 'some' }}
           variants={fadeUpVariant}
           className="mx-auto mb-10 max-w-2xl text-center"
         >
@@ -86,9 +86,9 @@ export const Contact: React.FC = () => {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 'some' }}
             variants={fadeUpVariant}
-            className="space-y-5 lg:col-span-5"
+            className="min-w-0 space-y-5 lg:col-span-5"
           >
             <div className="glass-panel rounded-3xl p-6 sm:p-7">
               <h3 className="font-display text-xl font-bold text-white">
@@ -153,7 +153,7 @@ export const Contact: React.FC = () => {
                   href={PERSONAL_INFO.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#101827]/70 px-4 py-3 text-sm font-semibold text-white transition-all hover:border-accent/50 hover:text-[#ffae66]"
+                  className="inline-flex min-w-[120px] flex-1 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#101827]/70 px-4 py-3 text-sm font-semibold text-white transition-all hover:border-accent/50 hover:text-[#ffae66]"
                 >
                   <Linkedin className="h-4 w-4 text-accent" />
                   <span>LinkedIn</span>
@@ -162,7 +162,7 @@ export const Contact: React.FC = () => {
                   href={PERSONAL_INFO.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#101827]/70 px-4 py-3 text-sm font-semibold text-white transition-all hover:border-accent/50 hover:text-[#ffae66]"
+                  className="inline-flex min-w-[120px] flex-1 items-center justify-center gap-2 rounded-2xl border border-white/10 bg-[#101827]/70 px-4 py-3 text-sm font-semibold text-white transition-all hover:border-accent/50 hover:text-[#ffae66]"
                 >
                   <Github className="h-4 w-4 text-accent" />
                   <span>GitHub</span>
@@ -175,10 +175,10 @@ export const Contact: React.FC = () => {
           <motion.div
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.25 }}
+            viewport={{ once: true, amount: 'some' }}
             variants={fadeUpVariant}
             custom={1}
-            className="lg:col-span-7"
+            className="min-w-0 lg:col-span-7"
           >
             <form
               onSubmit={handleSubmit}
