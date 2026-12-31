@@ -396,7 +396,6 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
       const sheen = sheenRef.current
 
       strokeRefs.current.forEach((el) => prepStroke(el))
-      const bowlLen = prepStroke(bowl)
 
       const CENTER_DX = 432
       const CENTER_DY = 4
@@ -407,18 +406,20 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
         x: CENTER_DX,
         y: CENTER_DY,
         scale: START_SCALE,
+        opacity: 1,
         transformOrigin: '57px 126px',
       })
-      gsap.set(stem, { scaleY: 0, transformOrigin: 'top center' })
+      gsap.set(stem, { scaleY: 1, transformOrigin: 'top center' })
+      gsap.set(bowl, { opacity: 1 })
       gsap.set(leg, {
-        clipPath: 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)',
-        opacity: 0,
+        clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
+        opacity: 1,
       })
-      gsap.set(crease, { opacity: 0, scaleY: 0, transformOrigin: 'top center' })
-      gsap.set(ambientShadow, { opacity: 0, scale: 0.5, transformOrigin: 'center' })
+      gsap.set(crease, { opacity: 0.65, scaleY: 1, transformOrigin: 'top center' })
+      gsap.set(ambientShadow, { opacity: 0.75, scale: 1, transformOrigin: 'center' })
       gsap.set(flatFirstR, { opacity: 0 })
       gsap.set(wordmark, { x: 24, opacity: 1 })
-      gsap.set(glow, { opacity: 0, scale: 0.72 })
+      gsap.set(glow, { opacity: 1, scale: 1.04 })
       gsap.set(sheen, { attr: { x: -240 }, opacity: 0 })
 
       const tl = gsap.timeline({
@@ -427,61 +428,43 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
       })
       timelineRef.current = tl
 
-      // Phase 1: 3D Folded Ribbon "R" builds up center-stage
-      tl.to(glow, { opacity: 1, scale: 1.04, duration: 1.0, ease: 'power2.out' }, 0)
-      tl.to(ambientShadow, { opacity: 0.75, scale: 1, duration: 0.9, ease: 'power2.out' }, 0.1)
-      tl.to(stem, { scaleY: 1, duration: 0.45, ease: 'power3.inOut' }, 0.06)
-      tl.set(bowl, { opacity: 1 }, 0.34)
-      tl.to(bowl, { strokeDashoffset: 0, duration: 0.62, ease: 'power2.inOut' }, 0.34)
-      tl.to(crease, { opacity: 0.65, scaleY: 1, duration: 0.36, ease: 'power2.out' }, 0.78)
-      tl.set(leg, { opacity: 1 }, 0.76)
-      tl.to(
-        leg,
-        {
-          clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-          duration: 0.5,
-          ease: 'power3.out',
-        },
-        0.76
-      )
+      // Phase 1: Brief hold on the completed 3D Ribbon "R" center-stage
+      tl.to(ribbonWrap, { scale: START_SCALE * 1.03, duration: 0.42, ease: 'sine.out' }, 0)
 
-      // Phase 2: Cinematic hold
-      tl.to(ribbonWrap, { scale: START_SCALE * 1.03, duration: 0.52, ease: 'sine.out' }, 1.26)
+      // Phase 2: Zoom back
+      tl.to(ribbonWrap, { scale: MID_SCALE, duration: 0.64, ease: 'power3.inOut' }, 0.42)
+      tl.to(glow, { scale: 1.35, opacity: 0.62, duration: 0.66, ease: 'power2.inOut' }, 0.42)
 
-      // Phase 3: Zoom back
-      tl.to(ribbonWrap, { scale: MID_SCALE, duration: 0.64, ease: 'power3.inOut' }, 1.78)
-      tl.to(glow, { scale: 1.35, opacity: 0.62, duration: 0.66, ease: 'power2.inOut' }, 1.78)
+      // Phase 3: Ribbon "R" glides left into wordmark home
+      tl.to(ribbonWrap, { x: 0, y: 0, duration: 0.72, ease: 'power3.inOut' }, 0.96)
+      tl.to(wordmark, { x: 0, duration: 0.86, ease: 'power3.out' }, 0.96)
+      tl.to(flatFirstR, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 1.38)
+      tl.to(ribbonWrap, { opacity: 0, duration: 0.4, ease: 'power2.out' }, 1.44)
 
-      // Phase 4: Ribbon "R" glides left into wordmark home
-      tl.to(ribbonWrap, { x: 0, y: 0, duration: 0.72, ease: 'power3.inOut' }, 2.32)
-      tl.to(wordmark, { x: 0, duration: 0.86, ease: 'power3.out' }, 2.32)
-      tl.to(flatFirstR, { opacity: 1, duration: 0.4, ease: 'power2.out' }, 2.74)
-      tl.to(ribbonWrap, { opacity: 0, duration: 0.4, ease: 'power2.out' }, 2.8)
-
-      // Phase 5: Stroke-by-stroke reveal of "AHUL KUMAR"
+      // Phase 4: Stroke-by-stroke reveal of "AHUL KUMAR"
       const drawOrder: Array<[number, number, number, string?]> = [
-        [0, 2.48, 0.28, 'power2.out'],
-        [1, 2.57, 0.28, 'power2.out'],
-        [2, 2.68, 0.2, 'power2.out'],
-        [3, 2.66, 0.27, 'power2.out'],
-        [4, 2.78, 0.21, 'power2.out'],
-        [5, 2.84, 0.27, 'power2.out'],
-        [6, 2.88, 0.4, 'power2.inOut'],
-        [7, 3.04, 0.26, 'power2.out'],
-        [8, 3.18, 0.21, 'power2.out'],
-        [9, 3.24, 0.26, 'power2.out'],
-        [10, 3.35, 0.23, 'power2.out'],
-        [11, 3.41, 0.23, 'power2.out'],
-        [12, 3.4, 0.38, 'power2.inOut'],
-        [13, 3.5, 0.23, 'power2.out'],
-        [14, 3.58, 0.34, 'power2.inOut'],
-        [15, 3.69, 0.23, 'power2.out'],
-        [16, 3.69, 0.26, 'power2.out'],
-        [17, 3.77, 0.26, 'power2.out'],
-        [18, 3.86, 0.18, 'power2.out'],
-        [19, 3.83, 0.26, 'power2.out'],
-        [20, 3.91, 0.3, 'power2.inOut'],
-        [21, 4.0, 0.26, 'power2.out'],
+        [0, 1.12, 0.28, 'power2.out'],
+        [1, 1.21, 0.28, 'power2.out'],
+        [2, 1.32, 0.2, 'power2.out'],
+        [3, 1.3, 0.27, 'power2.out'],
+        [4, 1.42, 0.21, 'power2.out'],
+        [5, 1.48, 0.27, 'power2.out'],
+        [6, 1.52, 0.4, 'power2.inOut'],
+        [7, 1.68, 0.26, 'power2.out'],
+        [8, 1.82, 0.21, 'power2.out'],
+        [9, 1.88, 0.26, 'power2.out'],
+        [10, 1.99, 0.23, 'power2.out'],
+        [11, 2.05, 0.23, 'power2.out'],
+        [12, 2.04, 0.38, 'power2.inOut'],
+        [13, 2.14, 0.23, 'power2.out'],
+        [14, 2.22, 0.34, 'power2.inOut'],
+        [15, 2.33, 0.23, 'power2.out'],
+        [16, 2.33, 0.26, 'power2.out'],
+        [17, 2.41, 0.26, 'power2.out'],
+        [18, 2.5, 0.18, 'power2.out'],
+        [19, 2.47, 0.26, 'power2.out'],
+        [20, 2.55, 0.3, 'power2.inOut'],
+        [21, 2.64, 0.26, 'power2.out'],
       ]
 
       drawOrder.forEach(([idx, start, dur, ease]) => {
@@ -491,7 +474,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
         tl.to(el, { strokeDashoffset: 0, duration: dur, ease: ease ?? 'power2.out' }, start)
       })
 
-      // Phase 6: Warm amber specular sheen across wordmark, then wordmark shatter
+      // Phase 5: Warm amber specular sheen across wordmark, then wordmark shatter
       tl.to(
         sheen,
         {
@@ -500,12 +483,10 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
           duration: 0.68,
           ease: 'power2.inOut',
         },
-        4.12
+        2.76
       )
-      tl.to(glow, { opacity: 0.85, scale: 1.55, duration: 0.56, ease: 'power2.out' }, 4.12)
-      tl.to({}, { duration: 0.42 }, 4.6)
-
-      void bowlLen
+      tl.to(glow, { opacity: 0.85, scale: 1.55, duration: 0.56, ease: 'power2.out' }, 2.76)
+      tl.to({}, { duration: 0.42 }, 3.24)
     }, containerRef)
 
     return () => {
@@ -681,6 +662,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
                 strokeWidth={STROKE_W}
                 fill="none"
                 strokeLinecap="butt"
+                style={{ opacity: 0 }}
               >
                 <path d="M 30 48 L 30 212" />
                 <path d="M 20 58 L 56 58 C 79 58 84 74 84 91 C 84 109 78 122 55 122 L 20 122" />
@@ -694,41 +676,45 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
                 strokeLinecap="butt"
                 strokeLinejoin="miter"
               >
-                <path ref={setStrokeRef(0)} d="M 118 212 L 143 48" />
-                <path ref={setStrokeRef(1)} d="M 153 48 L 178 212" />
-                <path ref={setStrokeRef(2)} d="M 126 146 L 170 146" />
-                <path ref={setStrokeRef(3)} d="M 212 48 L 212 212" />
-                <path ref={setStrokeRef(4)} d="M 212 124 L 266 124" />
-                <path ref={setStrokeRef(5)} d="M 266 48 L 266 212" />
+                <path ref={setStrokeRef(0)} d="M 118 212 L 143 48" style={{ opacity: 0 }} />
+                <path ref={setStrokeRef(1)} d="M 153 48 L 178 212" style={{ opacity: 0 }} />
+                <path ref={setStrokeRef(2)} d="M 126 146 L 170 146" style={{ opacity: 0 }} />
+                <path ref={setStrokeRef(3)} d="M 212 48 L 212 212" style={{ opacity: 0 }} />
+                <path ref={setStrokeRef(4)} d="M 212 124 L 266 124" style={{ opacity: 0 }} />
+                <path ref={setStrokeRef(5)} d="M 266 48 L 266 212" style={{ opacity: 0 }} />
                 <path
                   ref={setStrokeRef(6)}
                   d="M 302 48 L 302 150 C 302 172 313 176 329 176 C 345 176 356 172 356 150 L 356 48"
+                  style={{ opacity: 0 }}
                 />
-                <path ref={setStrokeRef(7)} d="M 392 48 L 392 183" />
-                <path ref={setStrokeRef(8)} d="M 382 173 L 450 172" />
-                <path ref={setStrokeRef(9)} d="M 524 48 L 524 212" />
-                <path ref={setStrokeRef(10)} d="M 580 38 L 529 124" />
-                <path ref={setStrokeRef(11)} d="M 540 108 L 580 212" />
+                <path ref={setStrokeRef(7)} d="M 392 48 L 392 183" style={{ opacity: 0 }} />
+                <path ref={setStrokeRef(8)} d="M 382 173 L 450 172" style={{ opacity: 0 }} />
+                <path ref={setStrokeRef(9)} d="M 524 48 L 524 212" style={{ opacity: 0 }} />
+                <path ref={setStrokeRef(10)} d="M 580 38 L 529 124" style={{ opacity: 0 }} />
+                <path ref={setStrokeRef(11)} d="M 540 108 L 580 212" style={{ opacity: 0 }} />
                 <path
                   ref={setStrokeRef(12)}
                   d="M 614 48 L 614 150 C 614 172 625 176 641 176 C 657 176 668 172 668 150 L 668 48"
+                  style={{ opacity: 0 }}
                 />
-                <path ref={setStrokeRef(13)} d="M 704 212 L 704 48" />
+                <path ref={setStrokeRef(13)} d="M 704 212 L 704 48" style={{ opacity: 0 }} />
                 <path
                   ref={setStrokeRef(14)}
                   d="M 706 48 L 735 144 L 764 48"
                   strokeMiterlimit={4}
+                  style={{ opacity: 0 }}
                 />
-                <path ref={setStrokeRef(15)} d="M 766 48 L 766 212" />
-                <path ref={setStrokeRef(16)} d="M 800 212 L 825 48" />
-                <path ref={setStrokeRef(17)} d="M 835 48 L 860 212" />
-                <path ref={setStrokeRef(18)} d="M 808 146 L 852 146" />
-                <path ref={setStrokeRef(19)} d="M 894 48 L 894 212" />
+                <path ref={setStrokeRef(15)} d="M 766 48 L 766 212" style={{ opacity: 0 }} />
+                <path ref={setStrokeRef(16)} d="M 800 212 L 825 48" style={{ opacity: 0 }} />
+                <path ref={setStrokeRef(17)} d="M 835 48 L 860 212" style={{ opacity: 0 }} />
+                <path ref={setStrokeRef(18)} d="M 808 146 L 852 146" style={{ opacity: 0 }} />
+                <path ref={setStrokeRef(19)} d="M 894 48 L 894 212" style={{ opacity: 0 }} />
                 <path
                   ref={setStrokeRef(20)}
                   d="M 884 58 L 920 58 C 943 58 948 74 948 91 C 948 109 942 122 919 122 L 884 122"
+                  style={{ opacity: 0 }}
                 />
-                <path ref={setStrokeRef(21)} d="M 915 114 L 948 212" />
+                <path ref={setStrokeRef(21)} d="M 915 114 L 948 212" style={{ opacity: 0 }} />
               </g>
             </g>
           </g>
@@ -747,7 +733,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
           </g>
 
           {/* Hero 3D Folded Ribbon "R" */}
-          <g ref={ribbonRWrapperRef}>
+          <g ref={ribbonRWrapperRef} style={{ opacity: 0 }}>
             <ellipse
               ref={ribbonAmbientShadowRef}
               cx={58}

@@ -44,8 +44,25 @@ export default function App() {
   }, [])
 
   const handleNavigate = useCallback((href: string) => {
+    const maxScroll = Math.max(
+      0,
+      Math.max(document.documentElement.scrollHeight, document.body.scrollHeight) -
+        window.innerHeight
+    )
+
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(href, { offset: -20, duration: 1.05 })
+      const target =
+        href === '#home' ? 0 : href === '#contact' ? maxScroll : href
+      lenisRef.current.scrollTo(target, {
+        offset: typeof target === 'string' ? -20 : 0,
+        duration: 1.1,
+        easing: (t) => 1 - Math.pow(1 - t, 3),
+        lock: false,
+      })
+    } else if (href === '#home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    } else if (href === '#contact') {
+      window.scrollTo({ top: maxScroll, behavior: 'smooth' })
     } else {
       const target = document.querySelector(href)
       target?.scrollIntoView({ behavior: 'smooth' })
