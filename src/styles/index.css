@@ -23,6 +23,7 @@
     color: #ffffff;
     font-family: var(--font-sans);
     scroll-behavior: auto;
+    scroll-padding-top: 76px;
     color-scheme: dark;
   }
 

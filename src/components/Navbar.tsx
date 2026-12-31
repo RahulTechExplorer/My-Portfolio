@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import {
+  ArrowUpRight,
   Award,
   Briefcase,
   Code2,
@@ -150,30 +151,96 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
   }, [activeId, navigateTo])
 
   return (
-    <Dock
-      items={items}
-      position="bottom"
-      theme="dark"
-      baseItemSize={48}
-      magnification={68}
-      distance={180}
-      panelHeight={64}
-      gap={8}
-      roundness={0.55}
-      spring={{ mass: 0.1, stiffness: 160, damping: 13 }}
-      bounce={true}
-      tiles={true}
-      showLabels={true}
-      showIndicators={true}
-      showBadges={true}
-      badgeColor="#f58220"
-      accentColor="#f58220"
-      className="z-50"
-      style={{
-        position: 'fixed',
-        bottom: 16,
-        zIndex: 50,
-      }}
-    />
+    <>
+      {/* Full-width Smoked Frosted Glass Top Navbar (prevents content overlap) */}
+      <header className="fixed top-0 right-0 left-0 z-50 bg-[#06070a]/72 pt-[env(safe-area-inset-top)] shadow-[0_12px_36px_-18px_rgba(0,0,0,0.95)] backdrop-blur-2xl backdrop-saturate-150">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-[68px] sm:px-8 md:pr-11 lg:px-10 lg:pr-12">
+          {/* RK Monogram Logo + Rahul Kumar Wordmark */}
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault()
+              navigateTo('#home', 'home')
+            }}
+            className="inline-flex shrink-0 items-center gap-2.5 transition-opacity hover:opacity-90"
+            aria-label="Rahul Kumar Home"
+          >
+            <svg
+              viewBox="0 0 40 32"
+              fill="none"
+              aria-hidden="true"
+              className="h-7 w-auto shrink-0 sm:h-8"
+            >
+              <defs>
+                <linearGradient id="nav-rk-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#FFC17E" />
+                  <stop offset="50%" stopColor="#F58220" />
+                  <stop offset="100%" stopColor="#D9690C" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M4 28V4H13.5C18.2 4 21 6.7 21 11C21 14.3 19.2 16.6 16.1 17.5L23.5 28M8.5 14.8H13.3C15.7 14.8 17 13.4 17 11.1C17 8.8 15.7 7.6 13.3 7.6H8.5"
+                stroke="url(#nav-rk-grad)"
+                strokeWidth="3.3"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              />
+              <path
+                d="M25 4V28M36 4L25.5 16L36.5 28"
+                stroke="url(#nav-rk-grad)"
+                strokeWidth="3.3"
+                strokeLinecap="square"
+                strokeLinejoin="miter"
+              />
+            </svg>
+            <span className="font-display text-lg font-bold tracking-tight sm:text-xl">
+              <span className="text-white">Rahul </span>
+              <span className="bg-linear-to-r from-[#ffaa52] to-[#f58220] bg-clip-text text-transparent">
+                Kumar
+              </span>
+            </span>
+          </a>
+
+          {/* Let's Connect CTA */}
+          <a
+            href="#contact"
+            onClick={(e) => {
+              e.preventDefault()
+              navigateTo('#contact', 'contact')
+            }}
+            className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-accent/60 bg-accent/8 px-3.5 py-2 text-xs font-medium tracking-wide text-white shadow-[0_0_24px_-8px_rgba(245,130,32,0.45)] transition-all duration-250 hover:border-accent hover:bg-accent hover:text-bg-primary sm:px-5 sm:text-[13px]"
+          >
+            <span>Let&apos;s Connect</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-accent transition-colors group-hover:text-bg-primary" />
+          </a>
+        </div>
+      </header>
+
+      <Dock
+        items={items}
+        position="bottom"
+        theme="dark"
+        baseItemSize={48}
+        magnification={68}
+        distance={180}
+        panelHeight={64}
+        gap={8}
+        roundness={0.55}
+        spring={{ mass: 0.1, stiffness: 160, damping: 13 }}
+        bounce={true}
+        tiles={true}
+        showLabels={true}
+        showIndicators={true}
+        showBadges={true}
+        badgeColor="#f58220"
+        accentColor="#f58220"
+        className="z-50"
+        style={{
+          position: 'fixed',
+          bottom: 16,
+          zIndex: 50,
+        }}
+      />
+    </>
   )
 }

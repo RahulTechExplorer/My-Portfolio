@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   }
 
   return (
-    <footer className="relative overflow-hidden border-t border-white/10 bg-bg-primary pt-12 pb-8">
+    <footer className="relative overflow-hidden border-t border-white/10 bg-bg-primary pt-12 pb-28 sm:pb-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
         {/* Top Metadata Bar */}
         <div className="grid grid-cols-1 gap-6 pb-8 text-xs sm:grid-cols-3 sm:items-start">

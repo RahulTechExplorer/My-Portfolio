@@ -54,7 +54,7 @@ export default function App() {
       const target =
         href === '#home' ? 0 : href === '#contact' ? maxScroll : href
       lenisRef.current.scrollTo(target, {
-        offset: typeof target === 'string' ? -20 : 0,
+        offset: typeof target === 'string' ? -72 : 0,
         duration: 1.1,
         easing: (t) => 1 - Math.pow(1 - t, 3),
         lock: false,
