@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowUp } from 'lucide-react'
+import { handleSpotlightMove } from '../utils/spotlight'
 
 interface BackToTopProps {
   onClick?: () => void
@@ -46,10 +47,13 @@ export const BackToTop: React.FC<BackToTopProps> = ({ onClick }) => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           exit={{ opacity: 0, y: 16, scale: 0.85 }}
           transition={{ duration: 0.28 }}
+          onPointerMove={handleSpotlightMove}
           aria-label="Back to top"
-          className="fixed right-5 bottom-6 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-accent/50 bg-[#0d1017]/90 text-accent shadow-xl shadow-black/60 backdrop-blur-md transition-colors hover:bg-accent hover:text-bg-primary md:right-11"
+          className="btn-orbit-border group fixed right-5 bottom-6 z-40 shadow-[0_12px_30px_-10px_rgba(0,0,0,0.85),0_0_22px_-8px_rgba(245,130,32,0.5)] md:right-11"
         >
-          <ArrowUp className="h-5 w-5" />
+          <span className="btn-spotlight flex h-[41px] w-[41px] items-center justify-center rounded-full bg-[#0c0f15]/95 text-accent">
+            <ArrowUp className="relative z-10 h-5 w-5 transition-transform duration-250 ease-out group-hover:-translate-y-[2px] group-hover:text-[#ffc98e]" />
+          </span>
         </motion.button>
       )}
     </AnimatePresence>

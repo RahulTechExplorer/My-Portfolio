@@ -7,6 +7,7 @@ import { BackToTop } from './components/BackToTop'
 import { BackgroundEffects } from './components/BackgroundEffects'
 import { Certifications } from './components/Certifications'
 import { Contact } from './components/Contact'
+import { CustomCursor } from './components/CustomCursor'
 import { Experience } from './components/Experience'
 import { Footer } from './components/Footer'
 import { Hero } from './components/Hero'
@@ -14,13 +15,27 @@ import { LiquidScrollBar } from './components/LiquidScrollBar'
 import { Navbar } from './components/Navbar'
 import { Preloader } from './components/Preloader'
 import { Projects } from './components/Projects'
-import { ResumeModal } from './components/ResumeModal'
+import { ResumeModal, type ResumeOriginPoint } from './components/ResumeModal'
 import { Skills } from './components/Skills'
 
 export default function App() {
   const lenisRef = useRef<Lenis | null>(null)
   const preloaderDoneRef = useRef(prefersReducedMotion())
   const [resumeOpen, setResumeOpen] = useState(false)
+  const [resumeOrigin, setResumeOrigin] = useState<ResumeOriginPoint | null>(null)
+
+  const handleOpenResume = useCallback((sourceEl?: HTMLElement | null) => {
+    if (sourceEl) {
+      const rect = sourceEl.getBoundingClientRect()
+      setResumeOrigin({
+        x: rect.left + rect.width / 2,
+        y: rect.top + rect.height / 2,
+      })
+    } else {
+      setResumeOrigin(null)
+    }
+    setResumeOpen(true)
+  }, [])
 
   useEffect(() => {
     const { lenis, destroy } = initSmoothScroll()
@@ -127,13 +142,13 @@ export default function App() {
 
       <Navbar
         onNavigate={handleNavigate}
-        onOpenResume={() => setResumeOpen(true)}
+        onOpenResume={handleOpenResume}
       />
 
       <main>
         <Hero
           onNavigate={handleNavigate}
-          onOpenResume={() => setResumeOpen(true)}
+          onOpenResume={handleOpenResume}
         />
         <About />
         <Skills />
@@ -144,10 +159,15 @@ export default function App() {
         <Contact />
       </main>
 
-      <Footer onNavigate={handleNavigate} />
+      <Footer />
       <LiquidScrollBar onSeekProgress={handleSeekScroll} />
       <BackToTop onClick={handleBackToTop} />
-      <ResumeModal isOpen={resumeOpen} onClose={() => setResumeOpen(false)} />
+      <ResumeModal
+        isOpen={resumeOpen}
+        origin={resumeOrigin}
+        onClose={() => setResumeOpen(false)}
+      />
+      <CustomCursor />
     </div>
   )
 }

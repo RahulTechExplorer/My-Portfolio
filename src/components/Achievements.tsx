@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import { handleSpotlightMove } from '../utils/spotlight'
 import {
   Briefcase,
   FileCheck2,
@@ -250,12 +251,17 @@ export const Achievements: React.FC = () => {
                 </div>
                 <button
                   type="button"
+                  onPointerMove={handleSpotlightMove}
                   onClick={closeModal}
                   aria-label="Close certificate viewer"
-                  className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-white/20 bg-white/6 px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:border-accent hover:bg-accent hover:text-bg-primary"
+                  className="btn-orbit-border group inline-flex shrink-0 shadow-[0_0_20px_-8px_rgba(245,130,32,0.5)]"
                 >
-                  <X className="h-4 w-4" />
-                  <span>Close</span>
+                  <span className="btn-spotlight inline-flex items-center gap-1.5 rounded-full bg-[#0c0f15]/95 px-3.5 py-1.5 text-xs font-semibold text-white">
+                    <X className="relative z-10 h-4 w-4 text-accent transition-transform duration-250 group-hover:rotate-90 group-hover:text-[#ffc98e]" />
+                    <span className="relative z-10 transition-colors duration-250 group-hover:text-[#ffead1]">
+                      Close
+                    </span>
+                  </span>
                 </button>
               </div>
 

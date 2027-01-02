@@ -8,6 +8,7 @@ import {
   type SkillCategoryId,
 } from '../data/skills'
 import { TechIcon } from './TechIcon'
+import { handleSpotlightMove } from '../utils/spotlight'
 
 const CATEGORY_ICONS: Record<SkillCategoryId, React.ElementType> = {
   programming: Code2,
@@ -146,15 +147,28 @@ export const Skills: React.FC = () => {
                 type="button"
                 role="tab"
                 aria-selected={isActive}
+                onPointerMove={handleSpotlightMove}
                 onClick={() => setActiveCategoryId(category.id)}
-                className={`relative inline-flex items-center gap-2 rounded-full border px-4 py-2 text-xs font-semibold transition-all sm:text-sm ${
+                className={
                   isActive
-                    ? 'border-accent bg-accent text-bg-primary'
-                    : 'border-white/10 bg-[#0d1017] text-text-secondary hover:border-white/25 hover:text-white'
-                }`}
+                    ? 'btn-orbit-border group inline-flex shrink-0 shadow-[0_0_24px_-8px_rgba(245,130,32,0.55)]'
+                    : 'btn-spotlight group relative inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#0d1017] px-4 py-2 text-xs font-semibold text-text-secondary transition-all hover:-translate-y-[1px] hover:border-accent/50 hover:text-[#ffead1] active:scale-95 sm:text-sm'
+                }
               >
-                <Icon className="h-3.5 w-3.5" />
-                <span>{category.shortLabel}</span>
+                {isActive ? (
+                  <span className="btn-spotlight inline-flex items-center gap-2 rounded-full bg-[#0c0f15]/95 px-4 py-2 text-xs font-semibold text-white sm:text-sm">
+                    <span className="relative z-10 h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_#f58220]" />
+                    <Icon className="relative z-10 h-3.5 w-3.5 text-accent" />
+                    <span className="relative z-10 transition-colors duration-250 group-hover:text-[#ffead1]">
+                      {category.shortLabel}
+                    </span>
+                  </span>
+                ) : (
+                  <>
+                    <Icon className="relative z-10 h-3.5 w-3.5 transition-colors group-hover:text-accent" />
+                    <span className="relative z-10">{category.shortLabel}</span>
+                  </>
+                )}
               </button>
             )
           })}

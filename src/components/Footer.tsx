@@ -1,27 +1,15 @@
 import React from 'react'
 import { Github, Linkedin, Mail } from 'lucide-react'
-import { NAV_LINKS, PERSONAL_INFO } from '../data/personal'
-
-interface FooterProps {
-  onNavigate?: (href: string) => void
-}
+import { PERSONAL_INFO } from '../data/personal'
+import { FooterSignature } from './FooterSignature'
 
 /**
  * Dramatic editorial obsidian footer finale featuring:
  * - 3-column metadata status header (Role / Open to Opportunities / Location)
  * - Colossal full-width RAHUL KUMAR display wordmark
- * - Clean direct email link, quick nav, socials & copyright bar
+ * - Clean direct email link, socials & copyright bar
  */
-export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  const handleLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault()
-    if (onNavigate) {
-      onNavigate(href)
-    } else {
-      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
-    }
-  }
-
+export const Footer: React.FC = () => {
   return (
     <footer className="relative overflow-hidden border-t border-white/10 bg-bg-primary pt-12 pb-28 sm:pb-32">
       <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
@@ -50,14 +38,12 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
         </div>
 
-        {/* Colossal Edge-to-Edge Editorial Wordmark */}
-        <div className="my-4 overflow-hidden border-y border-white/10 py-5 text-center select-none sm:py-8">
-          <p className="bg-linear-to-b from-white via-white/90 to-white/45 bg-clip-text font-display text-[clamp(2.25rem,11.2vw,10.5rem)] leading-[0.9] font-bold tracking-[-0.04em] text-transparent uppercase transition-all duration-500 hover:to-accent/70">
-            Rahul Kumar
-          </p>
+        {/* Bespoke Scroll-Driven Handwritten Signature (Option 4) */}
+        <div className="my-4 overflow-hidden border-y border-white/10 py-8 text-center select-none sm:py-12">
+          <FooterSignature />
         </div>
 
-        {/* Direct Email + Quick Nav + Socials */}
+        {/* Direct Email + Socials */}
         <div className="flex flex-col items-center justify-between gap-6 pt-6 md:flex-row">
           <div className="flex flex-col items-center gap-1 md:items-start">
             <span className="font-mono text-[10px] tracking-[0.22em] text-text-secondary uppercase">
@@ -81,19 +67,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </a>
             )}
           </div>
-
-          <nav aria-label="Footer navigation" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.id}
-                href={link.href}
-                onClick={(e) => handleLink(e, link.href)}
-                className="text-xs text-text-secondary transition-colors hover:text-white"
-              >
-                {link.label}
-              </a>
-            ))}
-          </nav>
 
           <div className="flex items-center gap-2.5">
             <a

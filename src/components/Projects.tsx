@@ -17,6 +17,7 @@ import {
   type ProjectItem,
 } from '../data/projects'
 import { ProjectVisual } from './ProjectVisual'
+import { handleSpotlightMove } from '../utils/spotlight'
 
 interface ProjectCardProps {
   project: ProjectItem
@@ -93,11 +94,12 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         <div className="mt-auto flex items-center justify-between border-t border-white/10 pt-4">
           <button
             type="button"
+            onPointerMove={handleSpotlightMove}
             onClick={() => onOpenDetails(project)}
-            className="inline-flex items-center gap-1 font-mono text-[11px] font-semibold tracking-wider text-white uppercase transition-colors hover:text-accent"
+            className="btn-spotlight group inline-flex items-center gap-1 rounded-full border border-white/12 bg-white/4 px-3 py-1.5 font-mono text-[11px] font-semibold tracking-wider text-white uppercase transition-all hover:-translate-y-[1px] hover:border-accent/55 hover:text-[#ffead1] active:scale-95"
           >
-            <span>Details</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
+            <span className="relative z-10">Details</span>
+            <ArrowUpRight className="relative z-10 h-3.5 w-3.5 text-accent transition-transform duration-250 ease-out group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:text-[#ffc98e]" />
           </button>
 
           {project.githubUrl ? (
@@ -322,14 +324,24 @@ export const Projects: React.FC = () => {
                   type="button"
                   role="tab"
                   aria-selected={isActive}
+                  onPointerMove={handleSpotlightMove}
                   onClick={() => setActiveFilter(filter.id)}
-                  className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-all ${
+                  className={
                     isActive
-                      ? 'border-accent bg-accent text-bg-primary'
-                      : 'border-white/10 bg-[#0d1017] text-text-secondary hover:border-white/25 hover:text-white'
-                  }`}
+                      ? 'btn-orbit-border group inline-flex shrink-0 shadow-[0_0_22px_-8px_rgba(245,130,32,0.55)]'
+                      : 'btn-spotlight rounded-full border border-white/10 bg-[#0d1017] px-4 py-1.5 text-xs font-semibold text-text-secondary transition-all hover:-translate-y-[1px] hover:border-accent/50 hover:text-[#ffead1] active:scale-95'
+                  }
                 >
-                  {filter.label}
+                  {isActive ? (
+                    <span className="btn-spotlight inline-flex items-center gap-1.5 rounded-full bg-[#0c0f15]/95 px-4 py-1.5 text-xs font-semibold text-white">
+                      <span className="relative z-10 h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_#f58220]" />
+                      <span className="relative z-10 transition-colors duration-250 group-hover:text-[#ffead1]">
+                        {filter.label}
+                      </span>
+                    </span>
+                  ) : (
+                    <span className="relative z-10">{filter.label}</span>
+                  )}
                 </button>
               )
             })}
@@ -337,44 +349,53 @@ export const Projects: React.FC = () => {
 
           <div className="flex items-center gap-2">
             {useRotatingLayout && (
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
+                  onPointerMove={handleSpotlightMove}
                   onClick={() => nudgeCarousel(-1)}
                   aria-label="Previous project"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0d1017] text-white transition-colors hover:border-accent hover:text-accent"
+                  className="btn-spotlight group flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0d1017] text-white transition-all hover:-translate-y-[1px] hover:border-accent/60 hover:text-[#ffc98e] active:scale-95"
                 >
-                  <ArrowLeft className="h-3.5 w-3.5" />
+                  <ArrowLeft className="relative z-10 h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-x-[1.5px]" />
                 </button>
                 <button
                   type="button"
+                  onPointerMove={handleSpotlightMove}
                   onClick={() => nudgeCarousel(1)}
                   aria-label="Next project"
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0d1017] text-white transition-colors hover:border-accent hover:text-accent"
+                  className="btn-spotlight group flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-[#0d1017] text-white transition-all hover:-translate-y-[1px] hover:border-accent/60 hover:text-[#ffc98e] active:scale-95"
                 >
-                  <ArrowRight className="h-3.5 w-3.5" />
+                  <ArrowRight className="relative z-10 h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-[1.5px]" />
                 </button>
               </div>
             )}
 
             <button
               type="button"
+              onPointerMove={handleSpotlightMove}
               onClick={() =>
                 setViewMode((prev) => (prev === 'rotating' ? 'grid' : 'rotating'))
               }
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0d1017] px-3.5 py-2 font-mono text-[11px] text-text-secondary transition-colors hover:border-accent/50 hover:text-white"
+              className="btn-orbit-border group inline-flex shrink-0 shadow-[0_0_20px_-8px_rgba(245,130,32,0.45)]"
             >
-              {viewMode === 'rotating' ? (
-                <>
-                  <Grid className="h-3.5 w-3.5" />
-                  <span>Show Grid</span>
-                </>
-              ) : (
-                <>
-                  <RefreshCw className="h-3.5 w-3.5" />
-                  <span>Show Rotating</span>
-                </>
-              )}
+              <span className="btn-spotlight inline-flex items-center gap-1.5 rounded-full bg-[#0c0f15]/95 px-3.5 py-1.5 font-mono text-[11px] text-white/90">
+                {viewMode === 'rotating' ? (
+                  <>
+                    <Grid className="relative z-10 h-3.5 w-3.5 text-accent" />
+                    <span className="relative z-10 transition-colors duration-250 group-hover:text-[#ffead1]">
+                      Show Grid
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <RefreshCw className="relative z-10 h-3.5 w-3.5 text-accent" />
+                    <span className="relative z-10 transition-colors duration-250 group-hover:text-[#ffead1]">
+                      Show Rotating
+                    </span>
+                  </>
+                )}
+              </span>
             </button>
           </div>
         </div>
@@ -535,11 +556,12 @@ export const Projects: React.FC = () => {
             >
               <button
                 type="button"
+                onPointerMove={handleSpotlightMove}
                 onClick={() => setSelectedProject(null)}
                 aria-label="Close project details"
-                className="absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-bg-primary/85 text-white transition-colors hover:border-accent hover:text-accent"
+                className="btn-spotlight group absolute top-4 right-4 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-bg-primary/85 text-white transition-all hover:-translate-y-[1px] hover:border-accent/60 hover:text-[#ffc98e] active:scale-95"
               >
-                <X className="h-4 w-4" />
+                <X className="relative z-10 h-4 w-4 transition-transform duration-250 group-hover:rotate-90" />
               </button>
 
               <div className="h-56 overflow-hidden border-b border-white/10">
@@ -592,11 +614,16 @@ export const Projects: React.FC = () => {
                       href={selectedProject.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-bold text-bg-primary transition-all hover:bg-[#ff963c]"
+                      onPointerMove={handleSpotlightMove}
+                      className="btn-orbit-border group inline-flex shrink-0 shadow-[0_0_24px_-8px_rgba(245,130,32,0.55)]"
                     >
-                      <Github className="h-4 w-4" />
-                      <span>Open GitHub Repo</span>
-                      <ArrowUpRight className="h-4 w-4" />
+                      <span className="btn-spotlight inline-flex items-center gap-2 rounded-full bg-[#0c0f15]/95 px-6 py-2.5 text-sm font-bold text-white">
+                        <Github className="relative z-10 h-4 w-4 text-accent" />
+                        <span className="relative z-10 transition-colors duration-250 group-hover:text-[#ffead1]">
+                          Open GitHub Repo
+                        </span>
+                        <ArrowUpRight className="relative z-10 h-4 w-4 text-accent transition-transform duration-250 ease-out group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:text-[#ffc98e]" />
+                      </span>
                     </a>
                   ) : (
                     <span className="font-mono text-xs text-text-secondary">
@@ -606,10 +633,11 @@ export const Projects: React.FC = () => {
 
                   <button
                     type="button"
+                    onPointerMove={handleSpotlightMove}
                     onClick={() => setSelectedProject(null)}
-                    className="rounded-full border border-white/15 px-5 py-2 text-sm text-text-secondary transition-colors hover:border-white/30 hover:text-white"
+                    className="btn-spotlight group rounded-full border border-white/15 bg-[#0c0f15]/90 px-5 py-2 text-sm text-text-secondary transition-all hover:-translate-y-[1px] hover:border-accent/55 hover:text-[#ffead1] active:scale-95"
                   >
-                    Close
+                    <span className="relative z-10">Close</span>
                   </button>
                 </div>
               </div>

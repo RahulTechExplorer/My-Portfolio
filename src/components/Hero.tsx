@@ -2,10 +2,11 @@ import React, { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { gsap, prefersReducedMotion } from '../animations/gsapConfig'
 import { PERSONAL_INFO } from '../data/personal'
+import { handleSpotlightMove } from '../utils/spotlight'
 
 interface HeroProps {
   onNavigate?: (href: string) => void
-  onOpenResume?: () => void
+  onOpenResume?: (sourceEl?: HTMLElement | null) => void
 }
 
 /**
@@ -445,21 +446,32 @@ export const Hero: React.FC<HeroProps> = ({ onNavigate, onOpenResume }) => {
       {/* Bottom Edge Bar: CTAs */}
       <div className="pointer-events-none absolute right-0 bottom-0 left-0 z-40 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-6">
         <div className="pointer-events-auto mx-auto flex max-w-7xl items-center justify-end gap-3 px-4 sm:px-8 lg:px-12">
-          <div className="flex items-center gap-2 sm:gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <button
               type="button"
+              onPointerMove={handleSpotlightMove}
               onClick={() => handleScroll('#projects')}
-              className="rounded-full border border-white/25 bg-bg-primary/80 px-3.5 py-2 text-[11px] font-semibold tracking-wide text-white backdrop-blur-md transition-all hover:border-accent hover:text-accent sm:px-6 sm:py-2.5 sm:text-xs"
+              className="btn-orbit-border group inline-flex shrink-0 shadow-[0_0_24px_-8px_rgba(245,130,32,0.45)]"
             >
-              Work
-              <span className="hidden sm:inline"> · View All</span>
+              <span className="btn-spotlight inline-flex items-center gap-1.5 rounded-full bg-[#0c0f15]/95 px-3.5 py-2 text-[11px] font-semibold tracking-wide text-white sm:px-6 sm:py-2.5 sm:text-xs">
+                <span className="relative z-10 transition-colors duration-250 group-hover:text-[#ffead1]">
+                  Work<span className="hidden sm:inline"> · View All</span>
+                </span>
+              </span>
             </button>
+
             <button
               type="button"
-              onClick={onOpenResume}
-              className="rounded-full bg-white px-4 py-2 text-[11px] font-bold tracking-wide text-bg-primary transition-all hover:bg-accent hover:text-bg-primary sm:px-6 sm:py-2.5 sm:text-xs"
+              onPointerMove={handleSpotlightMove}
+              onClick={(e) => onOpenResume?.(e.currentTarget)}
+              className="btn-orbit-border group inline-flex shrink-0 shadow-[0_0_26px_-8px_rgba(245,130,32,0.55)]"
             >
-              Resume
+              <span className="btn-spotlight inline-flex items-center gap-1.5 rounded-full bg-[#0c0f15]/95 px-4 py-2 text-[11px] font-bold tracking-wide text-white sm:px-6 sm:py-2.5 sm:text-xs">
+                <span className="relative z-10 h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_#f58220] transition-transform duration-250 group-hover:scale-125 group-hover:shadow-[0_0_12px_2px_rgba(255,156,66,0.9)]" />
+                <span className="relative z-10 transition-colors duration-250 group-hover:text-[#ffead1]">
+                  Resume
+                </span>
+              </span>
             </button>
           </div>
         </div>

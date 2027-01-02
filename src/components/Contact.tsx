@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { motion } from 'framer-motion'
+import { handleSpotlightMove } from '../utils/spotlight'
 import {
   Check,
   Copy,
@@ -115,9 +116,10 @@ export const Contact: React.FC = () => {
                     </a>
                     <button
                       type="button"
+                      onPointerMove={handleSpotlightMove}
                       onClick={handleCopyEmail}
                       aria-label="Copy email address"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 text-[#AAB6C8] transition-colors hover:border-accent/50 hover:text-white"
+                      className="btn-spotlight group flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 text-[#AAB6C8] transition-all hover:-translate-y-[1px] hover:border-accent/55 hover:text-[#ffead1] active:scale-95"
                     >
                       {copiedEmail ? (
                         <Check className="h-4 w-4 text-emerald-400" />
@@ -260,10 +262,16 @@ export const Contact: React.FC = () => {
               <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-[#101827] shadow-[0_12px_34px_-10px_rgba(245,130,32,0.55)] transition-all hover:-translate-y-0.5 hover:bg-[#ff963c]"
+                  onPointerMove={handleSpotlightMove}
+                  className="btn-orbit-border group inline-flex shrink-0 shadow-[0_0_24px_-8px_rgba(245,130,32,0.55)]"
                 >
-                  <Send className="h-4 w-4" />
-                  <span>{PERSONAL_INFO.email ? 'Compose Email' : 'Connect on LinkedIn'}</span>
+                  <span className="btn-spotlight inline-flex items-center justify-center gap-2 rounded-full bg-[#0c0f15]/95 px-7 py-3 text-sm font-bold text-white">
+                    <span className="relative z-10 h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_#f58220] transition-transform duration-250 group-hover:scale-125 group-hover:shadow-[0_0_12px_2px_rgba(255,156,66,0.9)]" />
+                    <span className="relative z-10 transition-colors duration-250 group-hover:text-[#ffead1]">
+                      {PERSONAL_INFO.email ? 'Compose Email' : 'Connect on LinkedIn'}
+                    </span>
+                    <Send className="relative z-10 h-4 w-4 text-accent transition-transform duration-250 ease-out group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:text-[#ffc98e]" />
+                  </span>
                 </button>
 
                 <p className="text-xs leading-relaxed text-[#AAB6C8]">

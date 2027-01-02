@@ -10,12 +10,13 @@ import {
   Mail,
   User,
 } from 'lucide-react'
+import { handleSpotlightMove } from '../utils/spotlight'
 import { NAV_LINKS, PERSONAL_INFO } from '../data/personal'
 import Dock, { type DockItemData } from './Dock'
 
 interface NavbarProps {
   onNavigate?: (href: string) => void
-  onOpenResume?: () => void
+  onOpenResume?: (sourceEl?: HTMLElement | null) => void
 }
 
 const NAV_ICONS: Record<string, React.ReactNode> = {
@@ -201,17 +202,23 @@ export const Navbar: React.FC<NavbarProps> = ({ onNavigate }) => {
             </span>
           </a>
 
-          {/* Let's Connect CTA */}
+          {/* Let's Connect CTA — orbiting amber rim light + cursor spotlight hover */}
           <a
             href="#contact"
+            onPointerMove={handleSpotlightMove}
             onClick={(e) => {
               e.preventDefault()
               navigateTo('#contact', 'contact')
             }}
-            className="group inline-flex shrink-0 items-center gap-1.5 rounded-full border border-accent/60 bg-accent/8 px-3.5 py-2 text-xs font-medium tracking-wide text-white shadow-[0_0_24px_-8px_rgba(245,130,32,0.45)] transition-all duration-250 hover:border-accent hover:bg-accent hover:text-bg-primary sm:px-5 sm:text-[13px]"
+            className="btn-orbit-border group inline-flex shrink-0 shadow-[0_0_24px_-8px_rgba(245,130,32,0.5)]"
           >
-            <span>Let&apos;s Connect</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-accent transition-colors group-hover:text-bg-primary" />
+            <span className="btn-spotlight inline-flex items-center gap-1.5 rounded-full bg-[#0c0f15]/95 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white sm:px-5 sm:py-2 sm:text-[13px]">
+              <span className="relative z-10 h-1.5 w-1.5 rounded-full bg-accent shadow-[0_0_8px_#f58220] transition-transform duration-250 group-hover:scale-125 group-hover:shadow-[0_0_12px_2px_rgba(255,156,66,0.9)]" />
+              <span className="relative z-10 transition-colors duration-250 group-hover:text-[#ffead1]">
+                Let&apos;s Connect
+              </span>
+              <ArrowUpRight className="relative z-10 h-3.5 w-3.5 shrink-0 text-accent transition-transform duration-250 ease-out group-hover:translate-x-[2px] group-hover:-translate-y-[2px] group-hover:text-[#ffc98e]" />
+            </span>
           </a>
         </div>
       </header>
