@@ -271,12 +271,18 @@ export const FooterSignature: React.FC<FooterSignatureProps> = ({
 
     applyProgress(0)
 
+    const mapWithStartDelay = (scrollProgress: number) => {
+      // Brief intentional calm hold before the pen touches down at R
+      const ENTRY_DELAY = 0.08
+      if (scrollProgress <= ENTRY_DELAY) return 0
+      return Math.min(1, (scrollProgress - ENTRY_DELAY) / (1 - ENTRY_DELAY))
+    }
+
     const ctx = gsap.context(() => {
       ScrollTrigger.create({
         trigger: container,
-        // Start only once the top edge is comfortably inside the viewport so the
-        // visitor always sees the autograph begin cleanly from 0% (empty) to 100%
-        start: 'top 90%',
+        // Wait until the visitor genuinely reaches the footer signature view
+        start: () => (window.innerWidth < 640 ? 'top 76%' : 'top 64%'),
         end: () => {
           const footer = container.closest('footer')
           const footerBelow = footer
@@ -293,13 +299,13 @@ export const FooterSignature: React.FC<FooterSignatureProps> = ({
           return `bottom ${Math.round(window.innerHeight - finishLine)}px`
         },
         // Silky, unhurried damped scrub matching the reference video cadence
-        scrub: 0.95,
+        scrub: 1.15,
         invalidateOnRefresh: true,
         onUpdate: (self) => {
-          applyProgress(self.progress)
+          applyProgress(mapWithStartDelay(self.progress))
         },
         onRefresh: (self) => {
-          applyProgress(self.progress)
+          applyProgress(mapWithStartDelay(self.progress))
         },
       })
     }, containerRef)
